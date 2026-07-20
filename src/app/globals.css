@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff; /* pure white background */
+  --foreground: #09090b; /* dark zinc-950 foreground */
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(228, 228, 231, 0.8); /* zinc-200 */
+  --accent-cyan: lab(44 29.72 -87.9); /* cyan-600 */
+  --accent-purple: #7c3aed; /* violet-600 */
+  --accent-blue: #2563eb; /* blue-600 */
+  --selection-bg: rgba(6, 182, 212, 0.15);
+  --grid-color: rgba(9, 9, 11, 0.05); /* zinc-950 with 5% opacity */
+  --glow-card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+  --background: #09090b; /* dark zinc-950 background */
+  --foreground: #f4f4f5; /* light zinc-100 foreground */
+  --card-bg: rgba(24, 24, 27, 0.7); /* dark zinc-900 with opacity */
+  --card-border: rgba(39, 39, 42, 0.8); /* zinc-800 */
+  --grid-color: rgba(255, 255, 255, 0.05); /* white grid with 5% opacity */
+  --glow-card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-cyan-500: lab(44 29.72 -87.9);
+  --color-cyan-600: lab(44 29.72 -87.9);
+}
+
+/* Custom Selection styling */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+  transition: background-color 0.3s ease;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8; /* zinc-300 in light mode */
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a; /* zinc-800 in dark mode */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa; /* zinc-400 */
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46; /* zinc-700 */
+}
+
+/* Modern Glowing Cards and Shadows */
+.glow-card {
+  position: relative;
+  /* background: var(--card-bg); */
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--glow-card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(6, 182, 212, 0.25), transparent 60%, rgba(139, 92, 246, 0.25));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.glow-card:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 15px 35px -5px rgba(6, 182, 212, 0.15);
+  transform: translateY(-2px);
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Background Grids and Orbs */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08), transparent 70%);
+}
+
+.bg-purple-orb {
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08), transparent 70%);
+}
+
+/* Custom Text Gradient */
+.text-gradient-cyan-purple {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 30%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple-blue {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 30%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Marquee Scrolling Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Floating Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse Glow animation for dashboard states */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+  }
+}
+
+.active-pulse {
+  animation: pulse-glow 2s infinite;
+}
