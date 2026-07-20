@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import { Lead } from "@/lib/models";
+import { sendContactEmails } from "@/lib/mail";
 
 // In-memory fallback database for leads
 let localLeads: any[] = [
@@ -59,16 +60,39 @@ export async function POST(req: Request) {
       createdAt: new Date()
     };
 
+    let recordId = "";
+    let mode = "fallback";
+
     if (db) {
       const record = await Lead.create(payload);
-      return NextResponse.json({ success: true, id: record._id, mode: "mongodb" });
+      recordId = record._id;
+      mode = "mongodb";
     } else {
       const generatedId = `lead_mock_${Date.now()}`;
       const mockRecord = { _id: generatedId, ...payload };
       localLeads.unshift(mockRecord);
+      recordId = generatedId;
       console.log("Recorded Lead in Fallback Cache:", mockRecord);
-      return NextResponse.json({ success: true, id: generatedId, mode: "fallback" });
     }
+
+    // Try sending email notifications
+    let emailSent = false;
+    try {
+      emailSent = await sendContactEmails({
+        name,
+        email,
+        phone: phone || "",
+        company: company || "",
+        budget: budget || "Not specified",
+        timeline: timeline || "Not specified",
+        services: services || [],
+        details: details || ""
+      });
+    } catch (mailErr: any) {
+      console.error("Failed to send lead emails:", mailErr);
+    }
+
+    return NextResponse.json({ success: true, id: recordId, mode, emailSent });
   } catch (err: any) {
     console.error("API lead error:", err);
     return NextResponse.json({ error: err.message || "Failed to save lead" }, { status: 500 });

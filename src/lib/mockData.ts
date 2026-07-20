@@ -85,7 +85,7 @@ export const mockProjects: Project[] = [
     solution: "We integrated a dedicated squad of Next.js and TypeScript experts, refactoring their client portals with tailwind-based micro-interactions and high-performance serverless endpoints.",
     technology: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux"],
     duration: "Ongoing",
-    gallery: ["/images/portfolio/zibtek.png"],
+    gallery: ["/images/portfolio/zibtek.webp"],
     livePreviewUrl: "https://www.zibtek.com/",
     githubUrl: "",
     clientReview: {
@@ -104,7 +104,7 @@ export const mockProjects: Project[] = [
     solution: "Designed a premium Shopify headless storefront using Next.js, featuring optimized image galleries, micro-animations, and a seamless checkout process with localized payment options.",
     technology: ["Next.js", "React", "Shopify API", "Tailwind CSS", "Framer Motion"],
     duration: "4 Weeks",
-    gallery: ["/images/portfolio/viyal.png"],
+    gallery: ["/images/portfolio/viyal.webp"],
     livePreviewUrl: "https://www.viyaldesignstudio.in/",
     githubUrl: "",
     clientReview: {
@@ -123,7 +123,7 @@ export const mockProjects: Project[] = [
     solution: "Built an ultra-fast Next.js platform leveraging Static Site Generation (SSG), interactive curriculum grids, and a secure CRM integration for lead management.",
     technology: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     duration: "3 Weeks",
-    gallery: ["/images/portfolio/athenatec.png"],
+    gallery: ["/images/portfolio/athenatec.webp"],
     livePreviewUrl: "https://www.athenatec.com/",
     githubUrl: "",
     clientReview: {

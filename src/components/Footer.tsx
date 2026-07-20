@@ -1,15 +1,63 @@
 "use strict";
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MessageCircle, Instagram, Sparkles } from "lucide-react";
+import { Mail, Instagram, MousePointer2, Zap, ArrowUpRight } from "lucide-react";
+import "./Footer.css";
+
+// Hyperspeed is WebGL/three.js — must stay client-only and out of the SSR bundle.
+const Hyperspeed = dynamic(() => import("./Hyperspeed"), { ssr: false });
+
+// Brand-tuned light trails: cyan + violet streaking through a near-black void —
+// a literal read of "high-performance" rather than a decorative effect.
+const HYPERSPEED_OPTIONS = {
+  distortion: "turbulentDistortion",
+  length: 400,
+  roadWidth: 10,
+  islandWidth: 2,
+  lanesPerRoad: 3,
+  fov: 95,
+  fovSpeedUp: 140,
+  speedUp: 2,
+  carLightsFade: 0.4,
+  totalSideLightSticks: 20,
+  lightPairsPerRoadWay: 40,
+  colors: {
+    roadColor: 0x0a0a12,
+    islandColor: 0x0d0d18,
+    background: 0x030308,
+    shoulderLines: 0x22d3ee,
+    brokenLines: 0x22d3ee,
+    leftCars: [0x9f7aea, 0x7c5cd6, 0xb794f4],
+    rightCars: [0x22d3ee, 0x0891b2, 0x67e8f9],
+    sticks: 0x22d3ee,
+  },
+};
+
+const SERVICES = [
+  { href: "/services/nextjs-development-company", label: "Next.js Development" },
+  { href: "/services/ai-chatbot-development", label: "AI Solutions" },
+  { href: "/services/saas-development-company", label: "SaaS Software" },
+  { href: "/services/seo-services", label: "SEO Optimization" },
+  { href: "/services/website-maintenance-services", label: "Maintenance & Support" },
+];
+
+const COMPANY = [
+  { href: "/about", label: "About Us" },
+  { href: "/pricing", label: "Pricing Plans" },
+  { href: "/contact", label: "Terms of Service" },
+];
 
 export default function Footer() {
+  const footerRef = useRef(null);
   const [cursorEnabled, setCursorEnabled] = useState(true);
+  const [motionEnabled, setMotionEnabled] = useState(true);
+  const [renderHyperspeed, setRenderHyperspeed] = useState(false);
 
-  // Initialize preference from localStorage on mount
+  // Site-wide interactive cursor preference (unchanged from before)
   useEffect(() => {
     const saved = localStorage.getItem("claytech_splash_cursor");
     if (saved !== null) {
@@ -20,29 +68,77 @@ export default function Footer() {
     }
   }, []);
 
+  // Footer motion preference — defaults off for touch devices and reduced-motion users
+  useEffect(() => {
+    const saved = localStorage.getItem("claytech_footer_motion");
+    if (saved !== null) {
+      setMotionEnabled(saved === "true");
+      return;
+    }
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    setMotionEnabled(!prefersReduced && !isTouch);
+  }, []);
+
+  // Only spin up the WebGL scene once the footer is actually scrolled into view
+  useEffect(() => {
+    if (!motionEnabled) {
+      setRenderHyperspeed(false);
+      return;
+    }
+    const node = footerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setRenderHyperspeed(true);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [motionEnabled]);
+
   const toggleCursor = () => {
-    const newValue = !cursorEnabled;
-    setCursorEnabled(newValue);
-    localStorage.setItem("claytech_splash_cursor", String(newValue));
-    
-    // Dispatch custom event to let SplashCursor component know
-    const event = new CustomEvent("toggle-splash-cursor", {
-      detail: { enabled: newValue },
-    });
-    window.dispatchEvent(event);
+    const next = !cursorEnabled;
+    setCursorEnabled(next);
+    localStorage.setItem("claytech_splash_cursor", String(next));
+    window.dispatchEvent(new CustomEvent("toggle-splash-cursor", { detail: { enabled: next } }));
   };
 
-  return (
-    <footer className="bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 pt-16 pb-8 relative overflow-hidden transition-colors duration-300">
-      {/* Background radial highlight */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
+  const toggleMotion = () => {
+    const next = !motionEnabled;
+    setMotionEnabled(next);
+    localStorage.setItem("claytech_footer_motion", String(next));
+    if (!next) setRenderHyperspeed(false);
+  };
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12">
-          {/* Brand Info */}
+  const sceneRunning = motionEnabled && renderHyperspeed;
+
+  return (
+    <footer
+      ref={footerRef}
+      className="relative overflow-hidden bg-[#030308] pt-24 pb-8 border-t border-white/5"
+    >
+      {/* Hyperspeed background layer */}
+      <div className="absolute inset-0">
+        {/* Vignette + gradient so the light trails never fight with the copy */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,3,8,0.55)_65%,rgba(3,3,8,0.92)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030308]/60 to-[#030308]" />
+        
+        {sceneRunning && (
+          <div className="absolute inset-0 z-[1]" aria-hidden="true">
+            <Hyperspeed effectOptions={HYPERSPEED_OPTIONS} />
+          </div>
+        )}
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14">
+          {/* Brand */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center mb-4 group w-fit">
+            <Link href="/" className="inline-flex items-center mb-5 group w-fit">
               <Image
                 src="/images/logo-with-text.webp"
                 alt="Clay Tech Logo"
@@ -51,23 +147,24 @@ export default function Footer() {
                 className="object-contain"
               />
             </Link>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-sm mb-6 leading-relaxed">
-              Clay Tech helps startups, SMEs, and enterprises build high-performance websites, scalable applications, AI-powered solutions, and digital marketing strategies.
+            <p className="text-zinc-400 text-sm max-w-sm mb-6 leading-relaxed">
+              Clay Tech helps startups, SMEs, and enterprises build high-performance
+              websites, scalable applications, AI-powered solutions, and digital
+              marketing strategies.
             </p>
-            {/* Social Links */}
-            <div className="flex items-center space-x-4">
+
+            <Link
+              href="/contact"
+              className="ct-footer-mono inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition-colors mb-7 group"
+            >
+              Start a project
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+
+            <div className="flex items-center space-x-3">
               <a
-                href="https://wa.me/+917395884405"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-green-500 hover:border-green-500/30 transition-all duration-300"
-                title="WhatsApp Contact"
-              >
-                <MessageCircle className="w-5 h-5" />
-              </a>
-              <a
-                href="mailto:helloclaytech@gmail.com"
-                className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300"
+                href="mailto:contact.claytech@gmail.com"
+                className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-cyan-400 hover:border-cyan-400/30 hover:bg-white/[0.06] transition-all duration-300"
                 title="Email Us"
               >
                 <Mail className="w-5 h-5" />
@@ -76,7 +173,7 @@ export default function Footer() {
                 href="https://www.instagram.com/clay_.tech?igsh=c3pxaGhhejlqcW9y&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-pink-500 dark:hover:text-pink-400 hover:border-pink-500/30 transition-all duration-300"
+                className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-pink-400 hover:border-pink-400/30 hover:bg-white/[0.06] transition-all duration-300"
                 title="Instagram Profile"
               >
                 <Instagram className="w-5 h-5" />
@@ -84,94 +181,107 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Services */}
-          <div>
-            <h4 className="text-zinc-900 dark:text-white text-sm font-semibold tracking-wider uppercase mb-4">Services</h4>
-            <ul className="space-y-2.5">
-              <li>
-                <Link href="/services/nextjs-development-company" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  Next.js Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/ai-chatbot-development" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  AI Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/saas-development-company" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  SaaS Software
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/seo-services" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  SEO Optimization
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/website-maintenance-services" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  Maintenance & Support
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Services */}
+          <FooterColumn heading="~/services" links={SERVICES} />
 
-          {/* Column 3: Company */}
-          <div>
-            <h4 className="text-zinc-900 dark:text-white text-sm font-semibold tracking-wider uppercase mb-4">Company</h4>
-            <ul className="space-y-2.5">
-              <li>
-                <Link href="/about" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">
-                  Pricing Plans
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Company */}
+          <FooterColumn heading="~/company" links={COMPANY} />
 
-          {/* Column 4: Controls & Site Info */}
+          {/* Display settings */}
           <div>
-            <h4 className="text-zinc-900 dark:text-white text-sm font-semibold tracking-wider uppercase mb-4">Settings</h4>
-            <ul className="space-y-4">
+            <h4 className="ct-footer-mono text-cyan-400/80 text-xs tracking-wider mb-4">
+              ~/display
+            </h4>
+            <ul className="space-y-3">
               <li>
-                <button
-                  onClick={toggleCursor}
-                  className={`inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
-                    cursorEnabled
-                      ? "bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-100 dark:hover:bg-cyan-500/20"
-                      : "bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{cursorEnabled ? "Interactive Cursor ON" : "Interactive Cursor OFF"}</span>
-                </button>
+                <ToggleButton active={cursorEnabled} onClick={toggleCursor} icon={MousePointer2}>
+                  Interactive cursor
+                </ToggleButton>
               </li>
-              <li className="text-xs text-zinc-500">
-                Official Domain:<br />
-                <a href="https://claytech.site" className="text-cyan-600 dark:text-cyan-400/80 hover:text-cyan-500">
-                  claytech.site
-                </a>
+              <li>
+                <ToggleButton active={motionEnabled} onClick={toggleMotion} icon={Zap}>
+                  Light-trail motion
+                </ToggleButton>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom section */}
-        <div className="border-t border-zinc-200 dark:border-zinc-900 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-zinc-500 text-xs">
-            © {new Date().getFullYear()} Clay Tech. All rights reserved.
-          </p>
-          <div className="flex space-x-6 text-xs text-zinc-500">
-            <Link href="/about" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Privacy Policy</Link>
-            <Link href="/contact" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Terms of Service</Link>
-            <Link href="/admin" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Private Login</Link>
+        {/* Status bar */}
+        <div className="border-t border-white/5 pt-7 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 ct-footer-mono text-[11px] tracking-wider text-zinc-500">
+            <span
+              className={`w-1.5 h-1.5 rounded-full bg-cyan-400 ${
+                sceneRunning ? "animate-pulse" : ""
+              }`}
+            />
+            <span>© {new Date().getFullYear()} CLAY TECH — ALL SYSTEMS OPERATIONAL</span>
+          </div>
+          <div className="flex space-x-6 ct-footer-mono text-[11px] tracking-wider text-zinc-500">
+            <Link href="/about" className="hover:text-cyan-400 transition-colors">
+              PRIVACY
+            </Link>
+            <Link href="/contact" className="hover:text-cyan-400 transition-colors">
+              TERMS
+            </Link>
+            <Link href="/admin" className="hover:text-cyan-400 transition-colors">
+              ADMIN
+            </Link>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+interface LinkItem {
+  href: string;
+  label: string;
+}
+
+interface FooterColumnProps {
+  heading: string;
+  links: LinkItem[];
+}
+
+function FooterColumn({ heading, links }: FooterColumnProps) {
+  return (
+    <div>
+      <h4 className="ct-footer-mono text-cyan-400/80 text-xs tracking-wider mb-4">{heading}</h4>
+      <ul className="space-y-2.5">
+        {links.map((link) => (
+          <li key={link.href + link.label}>
+            <Link href={link.href} className="text-zinc-400 hover:text-cyan-300 text-sm transition-colors">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+interface ToggleButtonProps {
+  active: boolean;
+  onClick: () => void;
+  icon: React.ComponentType<any>;
+  children: React.ReactNode;
+}
+
+function ToggleButton({ active, onClick, icon: Icon, children }: ToggleButtonProps) {
+  return (
+    <button
+      onClick={onClick}
+      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+        active
+          ? "bg-cyan-500/10 border-cyan-500/25 text-cyan-300 hover:bg-cyan-500/15"
+          : "bg-white/[0.03] border-white/10 text-zinc-500 hover:text-zinc-300"
+      }`}
+    >
+      <Icon className="w-3.5 h-3.5" />
+      <span>
+        {children} {active ? "ON" : "OFF"}
+      </span>
+    </button>
   );
 }

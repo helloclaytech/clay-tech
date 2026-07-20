@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import { Contact } from "@/lib/models";
+import { sendContactEmails } from "@/lib/mail";
 
 // In-memory fallback database for local review when MongoDB URI is absent
 let localMessages: any[] = [];
@@ -21,16 +22,38 @@ export async function POST(req: Request) {
     const db = await dbConnect();
     const payload = { name, email, phone: phone || "", message, createdAt: new Date() };
 
+    let recordId = "";
+    let mode = "fallback";
+
     if (db) {
       // Save directly to MongoDB Atlas
       const record = await Contact.create(payload);
-      return NextResponse.json({ success: true, id: record._id, mode: "mongodb" });
+      recordId = record._id;
+      mode = "mongodb";
     } else {
       // Fallback local memory array
       localMessages.push(payload);
+      recordId = `msg_mock_${Date.now()}`;
       console.log("Recorded direct contact message in Fallback Cache:", payload);
-      return NextResponse.json({ success: true, mode: "fallback", count: localMessages.length });
     }
+
+    // Try sending email notifications
+    let emailSent = false;
+    try {
+      emailSent = await sendContactEmails({
+        name,
+        email,
+        phone: phone || "",
+        details: message,
+        budget: "Not specified",
+        timeline: "Not specified",
+        services: []
+      });
+    } catch (mailErr: any) {
+      console.error("Failed to send emails:", mailErr);
+    }
+
+    return NextResponse.json({ success: true, id: recordId, mode, emailSent });
   } catch (err: any) {
     console.error("API contact error:", err);
     return NextResponse.json({ error: err.message || "Failed to process request" }, { status: 500 });

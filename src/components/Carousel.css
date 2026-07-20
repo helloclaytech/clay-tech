@@ -55,7 +55,7 @@
 .carousel-indicators {
   margin-top: 24px;
   display: flex;
-  width: 120px;
+  width: 60px;
   justify-content: space-between;
   padding: 0;
 }

@@ -189,13 +189,13 @@ const strengthMetrics = [
 // ];
 
 const processGalleryItems = [
-  { image: "/images/process/discovery.png", text: "Discovery" },
-  { image: "/images/process/planning.png", text: "Planning" },
-  { image: "/images/process/design.png", text: "UI Design" },
-  { image: "/images/process/development.png", text: "Development" },
-  { image: "/images/process/testing.png", text: "Testing" },
-  { image: "/images/process/deployment.png", text: "Deployment" },
-  { image: "/images/process/support.png", text: "Support" }
+  { image: "/images/process/discovery.webp", text: "Discovery" },
+  { image: "/images/process/planning.webp", text: "Planning" },
+  { image: "/images/process/design.webp", text: "UI Design" },
+  { image: "/images/process/development.webp", text: "Development" },
+  { image: "/images/process/testing.webp", text: "Testing" },
+  { image: "/images/process/deployment.webp", text: "Deployment" },
+  { image: "/images/process/support.webp", text: "Support" }
 ];
 
 function useInView(threshold = 0.2): [React.RefObject<HTMLDivElement | null>, boolean] {
@@ -813,10 +813,6 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[500px]">
             {/* Left Column: Header and Filters */}
             <div className="lg:col-span-5 flex flex-col items-start text-left">
-              <span className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase mb-4">
-                <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                <span>Our Portfolio</span>
-              </span>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6 text-zinc-900 dark:text-white leading-tight">
                 Our Featured <span className="text-gradient-cyan-purple">Projects</span>
               </h2>

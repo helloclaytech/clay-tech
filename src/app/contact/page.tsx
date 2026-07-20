@@ -12,7 +12,12 @@ import {
   Loader2,
   CheckCircle,
   Sparkles,
-  Phone
+  Phone,
+  User,
+  Building,
+  DollarSign,
+  Calendar,
+  MessageSquare
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
@@ -166,7 +171,10 @@ function ContactFormInner() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-zinc-50/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 p-8 rounded-3xl shadow-sm">
+    <form onSubmit={handleSubmit} className="space-y-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 p-6 sm:p-10 rounded-3xl shadow-xl dark:shadow-black/40 transition-all duration-300 relative overflow-hidden">
+      {/* Visual top accent bar */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-violet-600" />
+
       {errorMessage && (
         <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-xs font-semibold">
           {errorMessage}
@@ -176,56 +184,68 @@ function ContactFormInner() {
       {/* Row 1: Name & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Your Name *</label>
-          <input
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-500/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-colors"
-            placeholder="e.g. Rahul Sharma"
-          />
+          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Your Name *</label>
+          <div className="relative">
+            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-500" />
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-all duration-200"
+              placeholder="Name"
+            />
+          </div>
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Your Email *</label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-500/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-colors"
-            placeholder="e.g. rahul@company.com"
-          />
+          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Your Email *</label>
+          <div className="relative">
+            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-500" />
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-all duration-200"
+              placeholder="Email"
+            />
+          </div>
         </div>
       </div>
 
       {/* Row 2: Phone & Company */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Phone Number</label>
-          <input
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-500/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-655 transition-colors"
-            placeholder="e.g. +91 98765 43210"
-          />
+          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Phone Number</label>
+          <div className="relative">
+            <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-500" />
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-all duration-200"
+              placeholder="Phone number"
+            />
+          </div>
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Company Name</label>
-          <input
-            type="text"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-500/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-655 transition-colors"
-            placeholder="e.g. Apex Startups"
-          />
+          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Company Name</label>
+          <div className="relative">
+            <Building className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-500" />
+            <input
+              type="text"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-all duration-200"
+              placeholder="Company name"
+            />
+          </div>
         </div>
       </div>
 
       {/* Checkboxes: Services Interested */}
       <div className="space-y-3">
-        <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">Services Interested</label>
+        <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">Services Interested</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {availableServices.map((svc) => {
             const checked = selectedServices.includes(svc);
@@ -234,14 +254,20 @@ function ContactFormInner() {
                 type="button"
                 key={svc}
                 onClick={() => handleServiceChange(svc)}
-                className={`px-4 py-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                className={`px-4 py-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all duration-200 cursor-pointer select-none active:scale-[0.98] ${
                   checked
-                    ? "bg-cyan-500/10 border-cyan-500/40 text-cyan-600 dark:text-cyan-400 font-bold"
-                    : "bg-white border-zinc-200 text-zinc-650 hover:border-zinc-300 hover:text-zinc-900 dark:bg-zinc-950 dark:border-zinc-850 dark:text-zinc-400 dark:hover:border-zinc-800 dark:hover:text-white"
+                    ? "bg-cyan-550/10 border-cyan-500/40 text-cyan-600 dark:text-cyan-400 font-bold shadow-sm shadow-cyan-500/5"
+                    : "bg-zinc-50 border-zinc-200 text-zinc-650 hover:border-zinc-300 hover:text-zinc-900 dark:bg-zinc-950/60 dark:border-zinc-850 dark:text-zinc-400 dark:hover:border-zinc-800 dark:hover:text-white"
                 }`}
               >
                 <span>{svc}</span>
-                {checked && <span className="text-xs font-black">✓</span>}
+                <span className={`w-4.5 h-4.5 rounded-md border flex items-center justify-center transition-all ${
+                  checked
+                    ? "bg-cyan-500 border-cyan-500 text-white"
+                    : "border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                }`}>
+                  {checked && <span className="text-[10px] font-black">✓</span>}
+                </span>
               </button>
             );
           })}
@@ -252,52 +278,61 @@ function ContactFormInner() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {/* Budget */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Estimated Budget</label>
-          <select
-            value={budget}
-            onChange={(e) => setBudget(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-550/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-600 focus:text-zinc-900 dark:text-zinc-400 dark:focus:text-white rounded-xl text-sm focus:outline-none cursor-pointer transition-colors"
-          >
-            <option value="" className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-400">Select a budget range</option>
-            {budgets.map((b) => (
-              <option key={b} value={b} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">{b}</option>
-            ))}
-          </select>
+          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Estimated Budget</label>
+          <div className="relative">
+            <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-550" />
+            <select
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-650 focus:text-zinc-900 dark:text-zinc-400 dark:focus:text-white rounded-xl text-sm focus:outline-none cursor-pointer transition-all duration-200"
+            >
+              <option value="" className="bg-white text-zinc-900 dark:bg-zinc-955 dark:text-zinc-400">Select a budget range</option>
+              {budgets.map((b) => (
+                <option key={b} value={b} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">{b}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {/* Timeline */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Target Timeline</label>
-          <select
-            value={timeline}
-            onChange={(e) => setTimeline(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-550/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-600 focus:text-zinc-900 dark:text-zinc-400 dark:focus:text-white rounded-xl text-sm focus:outline-none cursor-pointer transition-colors"
-          >
-            <option value="" className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-400">Select target timeline</option>
-            {timelines.map((t) => (
-              <option key={t} value={t} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">{t}</option>
-            ))}
-          </select>
+          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Target Timeline</label>
+          <div className="relative">
+            <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-550" />
+            <select
+              value={timeline}
+              onChange={(e) => setTimeline(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-955 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-650 focus:text-zinc-900 dark:text-zinc-400 dark:focus:text-white rounded-xl text-sm focus:outline-none cursor-pointer transition-all duration-200"
+            >
+              <option value="" className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-400">Select target timeline</option>
+              {timelines.map((t) => (
+                <option key={t} value={t} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">{t}</option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
       {/* Textarea: Details */}
       <div className="space-y-1.5">
-        <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Project Details / Message</label>
-        <textarea
-          rows={4}
-          value={details}
-          onChange={(e) => setDetails(e.target.value)}
-          className="w-full px-4 py-3 bg-white border border-zinc-200 focus:border-cyan-500/40 dark:bg-zinc-950 dark:border-zinc-800 dark:focus:border-cyan-500/30 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none resize-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-colors"
-          placeholder="Briefly describe your requirements or queries here..."
-        />
+        <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Project Details / Message</label>
+        <div className="relative">
+          <MessageSquare className="absolute left-4 top-4 w-4 h-4 text-zinc-400 dark:text-zinc-550" />
+          <textarea
+            rows={4}
+            value={details}
+            onChange={(e) => setDetails(e.target.value)}
+            className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-900 dark:text-white rounded-xl text-sm focus:outline-none resize-none placeholder-zinc-400 dark:placeholder-zinc-650 transition-all duration-200"
+            placeholder="Briefly describe your requirements or queries here..."
+          />
+        </div>
       </div>
 
       {/* Submit Button */}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-4 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-600 hover:to-violet-700 text-white font-bold text-sm sm:text-base rounded-xl transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-cyan-500/10 disabled:opacity-50"
+        className="w-full py-4 bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-600 hover:to-violet-700 text-white font-bold text-sm sm:text-base rounded-xl transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-cyan-500/10 disabled:opacity-50 cursor-pointer active:scale-[0.99]"
       >
         {isSubmitting ? (
           <>
@@ -355,73 +390,58 @@ export default function Contact() {
           {/* Details Sidebar & Map Side */}
           <div className="space-y-6">
             {/* Quick Contacts Block */}
-            <div className="p-6 rounded-2xl bg-zinc-50/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-850 space-y-6">
+            <div className="p-6 rounded-2xl bg-zinc-50/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 space-y-6 shadow-md">
               <h3 className="text-zinc-900 dark:text-white text-base font-bold">Office Channels</h3>
               
               <div className="space-y-4 text-xs sm:text-sm">
                 <a
-                  href="mailto:helloclaytech@gmail.com"
+                  href="mailto:contact.claytech@gmail.com"
                   className="flex items-center space-x-3 text-zinc-650 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:border-cyan-500/20 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-955 border border-zinc-200 dark:border-zinc-850 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:border-cyan-500/20 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase">Email Us</p>
-                    <p className="font-semibold text-zinc-800 dark:text-zinc-300 leading-snug">
-                      helloclaytech@gmail.com<br />
+                    <p className="text-[10px] font-bold text-zinc-450 dark:text-zinc-500 uppercase tracking-wider">Email Us</p>
+                    <p className="font-semibold text-zinc-800 dark:text-zinc-350 leading-snug">
                       contact.claytech@gmail.com
                     </p>
                   </div>
                 </a>
 
-                <a
-                  href="https://wa.me/+917395884405"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-3 text-zinc-650 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-colors group"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:border-green-500/20 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
-                    <MessageCircle className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase">WhatsApp</p>
-                    <p className="font-semibold text-zinc-800 dark:text-zinc-300">+91 73958 84405</p>
-                  </div>
-                </a>
-
                 <div className="flex items-center space-x-3 text-zinc-650 dark:text-zinc-400 group">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
+                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-955 border border-zinc-200 dark:border-zinc-855 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase">Call Support</p>
+                    <p className="text-[10px] font-bold text-zinc-450 dark:text-zinc-500 uppercase tracking-wider">Call Support</p>
                     <p className="font-semibold text-zinc-800 dark:text-zinc-300">+91 73958 84405</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Simulated Google Map Mockup */}
-            <div className="p-6 rounded-2xl bg-zinc-50/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-850 relative overflow-hidden h-64 flex flex-col justify-between">
-              {/* Neon styled graphic background */}
-              <div className="absolute inset-0 bg-zinc-100 dark:bg-zinc-950 transition-colors" />
-              <div className="absolute inset-0 bg-grid-pattern opacity-30" />
-              {/* City Map vector glow lookalike */}
-              <div className="absolute top-1/2 left-1/2 w-48 h-48 bg-gradient-to-tr from-cyan-500/10 to-violet-500/10 dark:from-cyan-500/20 dark:to-violet-500/20 rounded-full blur-2xl transform -translate-x-1/2 -translate-y-1/2" />
-              
-              <div className="relative z-10 p-3 bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-850 rounded-xl max-w-[200px] flex items-center space-x-2 shadow-md">
-                <MapPin className="w-4 h-4 text-cyan-600 dark:text-cyan-400 animate-bounce flex-shrink-0" />
-                <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300">Bharath Nagar, Bengaluru, KA</span>
-              </div>
-
-              <div className="relative z-10 text-[10px] text-zinc-400 dark:text-zinc-500 uppercase font-black tracking-wider">
-                Clay Tech Office
+            {/* Real Google Maps Embed */}
+            <div className="relative rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden h-64 shadow-md group">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.971775191834!2d77.5683935!3d12.973491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1607b1bb3ef9%3A0xe54d629a8f4c4b5d!2sBharath%20Nagar%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1710928424911!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="grayscale opacity-80 dark:opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
+              />
+              {/* Overlay Label */}
+              <div className="absolute bottom-3 left-3 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md px-3 py-1.5 border border-zinc-200/50 dark:border-zinc-800/50 rounded-lg flex items-center space-x-1.5 shadow-md pointer-events-none">
+                <MapPin className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400 animate-pulse animate-duration-1000" />
+                <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-350">Bharath Nagar, Bengaluru</span>
               </div>
             </div>
 
             {/* Social channels links footer */}
-            <div className="flex items-center justify-center space-x-3 p-4 rounded-xl bg-zinc-100/40 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900">
+            <div className="flex items-center justify-center space-x-3 p-4 rounded-xl bg-zinc-100/40 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900 shadow-sm">
               <a href="https://www.instagram.com/clay_.tech?igsh=c3pxaGhhejlqcW9y&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-pink-500 transition-colors">
                 <Instagram className="w-4 h-4" />
               </a>
