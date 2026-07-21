@@ -1,7 +1,7 @@
 "use strict";
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   Mail,
@@ -17,9 +17,11 @@ import {
   Building,
   DollarSign,
   Calendar,
-  MessageSquare
+  MessageSquare,
+  ChevronDown
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import { motion, AnimatePresence } from "framer-motion";
 
 const budgets = ["₹15,000 - ₹35,000", "₹35,000 - ₹75,000", "₹75,000 - ₹1.5L+", "Custom Budget"];
 const timelines = ["Less than 1 month", "1 - 2 months", "3+ months", "Flexible"];
@@ -32,6 +34,94 @@ const availableServices = [
   "Digital Marketing",
   "Website Maintenance"
 ];
+
+interface CustomSelectProps {
+  label: string;
+  value: string;
+  onChange: (val: string) => void;
+  options: string[];
+  placeholder: string;
+  icon: React.ReactNode;
+}
+
+function CustomSelect({ label, value, onChange, options, placeholder, icon }: CustomSelectProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div className="space-y-1.5 relative w-full" ref={containerRef}>
+      <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">
+        {label}
+      </label>
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-full flex items-center justify-between pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-800 dark:text-zinc-300 rounded-xl text-sm focus:outline-none cursor-pointer transition-all duration-200"
+        >
+          <div className="absolute left-4 top-1/2 -translate-y-1/2">
+            {icon}
+          </div>
+          <span className={value ? "text-zinc-900 dark:text-white" : "text-zinc-400 dark:text-zinc-550"}>
+            {value || placeholder}
+          </span>
+          <ChevronDown className={`w-4 h-4 text-zinc-400 dark:text-zinc-550 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+        </button>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.15 }}
+              className="absolute z-50 left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl overflow-hidden"
+            >
+              <ul className="max-h-60 overflow-y-auto py-1.5">
+                <li
+                  onClick={() => {
+                    onChange("");
+                    setIsOpen(false);
+                  }}
+                  className="px-4 py-2.5 text-sm text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-950 cursor-pointer flex items-center justify-between"
+                >
+                  <span>{placeholder}</span>
+                </li>
+                {options.map((opt) => (
+                  <li
+                    key={opt}
+                    onClick={() => {
+                      onChange(opt);
+                      setIsOpen(false);
+                    }}
+                    className={`px-4 py-2.5 text-sm cursor-pointer flex items-center justify-between transition-colors duration-150 ${
+                      value === opt
+                        ? "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold"
+                        : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-950"
+                    }`}
+                  >
+                    <span>{opt}</span>
+                    {value === opt && <span className="text-[10px] font-bold text-cyan-500 dark:text-cyan-400">✓</span>}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
@@ -165,7 +255,7 @@ function ContactFormInner() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 p-6 sm:p-10 rounded-3xl shadow-xl dark:shadow-black/40 transition-all duration-300 relative overflow-hidden">
+    <form onSubmit={handleSubmit} className="space-y-6 bg-white/80 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-800/80 p-6 sm:p-10 rounded-3xl shadow-xl dark:shadow-black/40 backdrop-blur-md transition-all duration-300 relative overflow-hidden">
       {/* Visual top accent bar */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-violet-600" />
 
@@ -268,43 +358,27 @@ function ContactFormInner() {
         </div>
       </div>
 
-      {/* Row 3: Budget & Timeline Selectors */}
+       {/* Row 3: Budget & Timeline Selectors */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {/* Budget */}
-        <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Estimated Budget</label>
-          <div className="relative">
-            <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-550" />
-            <select
-              value={budget}
-              onChange={(e) => setBudget(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-950 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-650 focus:text-zinc-900 dark:text-zinc-400 dark:focus:text-white rounded-xl text-sm focus:outline-none cursor-pointer transition-all duration-200"
-            >
-              <option value="" className="bg-white text-zinc-900 dark:bg-zinc-955 dark:text-zinc-400">Select a budget range</option>
-              {budgets.map((b) => (
-                <option key={b} value={b} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">{b}</option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <CustomSelect
+          label="Estimated Budget"
+          value={budget}
+          onChange={setBudget}
+          options={budgets}
+          placeholder="Select a budget range"
+          icon={<DollarSign className="w-4 h-4 text-zinc-400 dark:text-zinc-550" />}
+        />
 
         {/* Timeline */}
-        <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Target Timeline</label>
-          <div className="relative">
-            <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-550" />
-            <select
-              value={timeline}
-              onChange={(e) => setTimeline(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-zinc-50 focus:bg-white border border-zinc-250 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:bg-zinc-950/60 dark:focus:bg-zinc-955 dark:border-zinc-850 dark:focus:border-cyan-500/40 text-zinc-650 focus:text-zinc-900 dark:text-zinc-400 dark:focus:text-white rounded-xl text-sm focus:outline-none cursor-pointer transition-all duration-200"
-            >
-              <option value="" className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-400">Select target timeline</option>
-              {timelines.map((t) => (
-                <option key={t} value={t} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">{t}</option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <CustomSelect
+          label="Target Timeline"
+          value={timeline}
+          onChange={setTimeline}
+          options={timelines}
+          placeholder="Select target timeline"
+          icon={<Calendar className="w-4 h-4 text-zinc-400 dark:text-zinc-550" />}
+        />
       </div>
 
       {/* Textarea: Details */}

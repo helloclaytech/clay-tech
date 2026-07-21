@@ -112,3 +112,35 @@ export async function GET() {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
+
+export async function PUT(req: Request) {
+  try {
+    const { id, status } = await req.json();
+
+    if (!id || !status) {
+      return NextResponse.json({ error: "Missing required fields (id, status)" }, { status: 400 });
+    }
+
+    const db = await dbConnect();
+    let updated = false;
+
+    if (db) {
+      const record = await Lead.findByIdAndUpdate(id, { status }, { new: true });
+      if (record) updated = true;
+    } else {
+      const idx = localLeads.findIndex(l => l._id === id);
+      if (idx !== -1) {
+        localLeads[idx].status = status;
+        updated = true;
+      }
+    }
+
+    if (!updated) {
+      return NextResponse.json({ error: "Lead record not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, id, status });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}

@@ -20,20 +20,34 @@ export async function POST(req: Request) {
     }
 
     const db = await dbConnect();
-    const payload = { name, email, phone: phone || "", message, createdAt: new Date() };
+    const generatedId = `msg_mock_${Date.now()}`;
+    const payload = { 
+      _id: generatedId, 
+      name, 
+      email, 
+      phone: phone || "", 
+      message, 
+      createdAt: new Date() 
+    };
 
     let recordId = "";
     let mode = "fallback";
 
     if (db) {
       // Save directly to MongoDB Atlas
-      const record = await Contact.create(payload);
+      const record = await Contact.create({
+        name,
+        email,
+        phone: phone || "",
+        message,
+        createdAt: payload.createdAt
+      });
       recordId = record._id;
       mode = "mongodb";
     } else {
       // Fallback local memory array
       localMessages.push(payload);
-      recordId = `msg_mock_${Date.now()}`;
+      recordId = generatedId;
       console.log("Recorded direct contact message in Fallback Cache:", payload);
     }
 
@@ -70,6 +84,39 @@ export async function GET() {
     } else {
       return NextResponse.json({ success: true, data: localMessages, mode: "fallback" });
     }
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get("id");
+
+    if (!id) {
+      return NextResponse.json({ error: "Missing required query parameter: id" }, { status: 400 });
+    }
+
+    const db = await dbConnect();
+    let deleted = false;
+
+    if (db) {
+      const record = await Contact.findByIdAndDelete(id);
+      if (record) deleted = true;
+    } else {
+      const idx = localMessages.findIndex(m => m._id === id);
+      if (idx !== -1) {
+        localMessages.splice(idx, 1);
+        deleted = true;
+      }
+    }
+
+    if (!deleted) {
+      return NextResponse.json({ error: "Message record not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, id });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
