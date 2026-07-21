@@ -84,7 +84,7 @@ export const mockProjects: Project[] = [
     problem: "Zibtek required a robust frontend engineering partner to accelerate their custom software delivery and design modern client-facing application interfaces.",
     solution: "We integrated a dedicated squad of Next.js and TypeScript experts, refactoring their client portals with tailwind-based micro-interactions and high-performance serverless endpoints.",
     technology: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux"],
-    duration: "Ongoing",
+    duration: "1 Years",
     gallery: ["/images/portfolio/zibtek.webp"],
     livePreviewUrl: "https://www.zibtek.com/",
     githubUrl: "",
@@ -103,7 +103,7 @@ export const mockProjects: Project[] = [
     problem: "A boutique fashion and ethnic wear brand needed an elegant, fast-loading, and mobile-friendly e-commerce experience to showcase their collections and drive online sales.",
     solution: "Designed a premium Shopify headless storefront using Next.js, featuring optimized image galleries, micro-animations, and a seamless checkout process with localized payment options.",
     technology: ["Next.js", "React", "Shopify API", "Tailwind CSS", "Framer Motion"],
-    duration: "4 Weeks",
+    duration: "Ongoing",
     gallery: ["/images/portfolio/viyal.webp"],
     livePreviewUrl: "https://www.viyaldesignstudio.in/",
     githubUrl: "",
@@ -168,7 +168,7 @@ export const mockCaseStudies: CaseStudy[] = [
     results: "Mobile conversion rates increased by 42% in the first month following launch.",
     lessonsLearned: "Headless commerce enables extreme speed, which translates directly to higher sales conversion.",
     category: "E-Commerce",
-    duration: "4 Weeks",
+    duration: "Ongoing",
     technology: ["Next.js", "React", "Shopify API", "Tailwind CSS", "Framer Motion"]
   },
   {

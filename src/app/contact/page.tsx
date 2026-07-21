@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import {
   Mail,
   MessageCircle,
@@ -35,6 +35,7 @@ const availableServices = [
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const planParam = searchParams.get("plan");
   const interestParam = searchParams.get("interest");
 
@@ -122,15 +123,8 @@ function ContactFormInner() {
         throw new Error("Failed to record query request. Please check fields and try again.");
       }
 
-      setIsSubmitted(true);
       setIsSubmitting(false);
-
-      // Trigger Confetti!
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
+      router.push(`/thank-you?name=${encodeURIComponent(name)}`);
     } catch (err: any) {
       console.error(err);
       setErrorMessage(err.message || "An unexpected error occurred.");
