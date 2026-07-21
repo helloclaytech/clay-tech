@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -33,6 +34,7 @@ import confetti from "canvas-confetti";
 import CardSwap, { Card } from "@/components/CardSwap";
 import LogoLoop from "@/components/LogoLoop";
 import TextType from "@/components/TextType";
+import Strands from "@/components/Strands";
 
 import {
   SiReact,
@@ -412,20 +414,43 @@ export default function Home() {
                   y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
                   borderRadius: { duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.7 },
                 }}
-                className="relative w-64 h-64 md:w-72 md:h-72 bg-gradient-to-tr from-cyan-400/20 via-blue-500/10 to-violet-500/30 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[inset_-10px_-10px_30px_rgba(255,255,255,0.25),_inset_10px_10px_30px_rgba(0,0,0,0.05),_10px_20px_40px_rgba(0,0,0,0.05),_0_0_50px_rgba(6,182,212,0.2)] dark:shadow-[inset_-10px_-10px_30px_rgba(255,255,255,0.05),_inset_10px_10px_30px_rgba(0,0,0,0.2),_10px_20px_40px_rgba(0,0,0,0.3),_0_0_50px_rgba(6,182,212,0.15)] flex items-center justify-center z-10"
+                className="relative overflow-hidden w-64 h-64 md:w-72 md:h-72 bg-gradient-to-tr from-cyan-400/20 via-blue-500/10 to-violet-500/30 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[inset_-10px_-10px_30px_rgba(255,255,255,0.25),_inset_10px_10px_30px_rgba(0,0,0,0.05),_10px_20px_40px_rgba(0,0,0,0.05),_0_0_50px_rgba(6,182,212,0.2)] dark:shadow-[inset_-10px_-10px_30px_rgba(255,255,255,0.05),_inset_10px_10px_30px_rgba(0,0,0,0.2),_10px_20px_40px_rgba(0,0,0,0.3),_0_0_50px_rgba(6,182,212,0.15)] flex items-center justify-center z-10"
               >
+                {/* Luminous Strands glowing animation background inside the circle */}
+                <div className="absolute inset-0 rounded-inherit overflow-hidden pointer-events-none z-0 opacity-60 dark:opacity-75 mix-blend-screen dark:mix-blend-lighten">
+                  <Strands
+                    colors={["#06B6D4", "#7C3AED", "#3B82F6"]}
+                    count={3}
+                    speed={0.4}
+                    amplitude={1.1}
+                    waviness={1.2}
+                    thickness={0.8}
+                    glow={2.8}
+                    taper={4}
+                    spread={1.2}
+                    intensity={0.7}
+                    saturation={1.6}
+                    opacity={1}
+                    scale={1.4}
+                    glass={false}
+                  />
+                </div>
+
                 {/* Reflection highlight */}
-                <div className="absolute top-[8%] left-[12%] w-[25%] h-[25%] rounded-full bg-white/40 blur-[2px] transform -rotate-45" />
+                <div className="absolute top-[8%] left-[12%] w-[25%] h-[25%] rounded-full bg-white/40 blur-[2px] transform -rotate-45 z-10" />
                 
                 {/* Embossed Logo Text inside the glass medallion */}
-                <div className="text-center select-none pointer-events-none z-10">
-                  <span className="text-5xl font-black tracking-wider text-zinc-900/80 dark:text-white/90 flex items-center justify-center gap-1">
-                    <span className="text-cyan-500 dark:text-cyan-400">C</span>
-                    <span className="text-violet-655 dark:text-violet-400">T</span>
-                  </span>
-                  <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-zinc-650/80 dark:text-zinc-300/80 block mt-1.5">
+                <div className="text-center select-none pointer-events-none z-10 flex flex-col items-center justify-center">
+                  <Image
+                    src="/images/logo-marks.webp"
+                    alt="Clay Tech Logo"
+                    width={106}
+                    height={106}
+                    className="object-contain mb-2 dark:brightness-125"
+                  />
+                  {/* <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-zinc-650/80 dark:text-zinc-300/80 block">
                     CLAY TECH
-                  </span>
+                  </span> */}
                 </div>
               </motion.div>
 

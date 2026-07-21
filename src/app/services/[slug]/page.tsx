@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Code, Cpu, Gauge, Globe, Rocket, ShieldAlert, Sparkles } from "lucide-react";
 import { Metadata } from "next";
+import ServiceDetailClient from "./ServiceDetailClient";
 
 // Data mapping for 16 SEO landing pages
 interface ServiceData {
@@ -307,106 +308,5 @@ export default async function ServiceSlugPage({ params }: Props) {
     notFound();
   }
 
-  return (
-    <div className="relative py-10 md:py-16 overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-20 right-0 w-80 h-80 bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-20 left-0 w-80 h-80 bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Navigation Breadcrumb */}
-        <div className="text-zinc-500 text-xs sm:text-sm mb-8 flex items-center space-x-2">
-          <Link href="/" className="hover:text-cyan-400">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="hover:text-cyan-400">Services</Link>
-          <span>/</span>
-          <span className="text-zinc-300 font-medium">{service.headline}</span>
-        </div>
-
-        {/* Hero Header */}
-        <div className="max-w-4xl mb-16">
-          <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-bold text-cyan-400 uppercase tracking-wider mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Specialized Agency Solutions</span>
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            {service.headline}
-          </h1>
-          <p className="text-gradient-purple-blue text-lg sm:text-xl font-semibold mb-6">
-            {service.subheading}
-          </p>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            {service.overview}
-          </p>
-        </div>
-
-        {/* Feature Grid and Specs */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-20">
-          {/* Main Deliverables */}
-          <div className="lg:col-span-2 p-8 rounded-3xl border border-zinc-800 bg-zinc-900/20 space-y-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">Core Service Deliverables</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {service.features.map((feature, idx) => (
-                <div key={idx} className="flex items-start space-x-3 text-zinc-300">
-                  <div className="w-5 h-5 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 flex-shrink-0 mt-0.5">
-                    <span className="text-[10px]">✓</span>
-                  </div>
-                  <span className="text-xs sm:text-sm leading-relaxed">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick Technical Specs */}
-          <div className="space-y-6">
-            {/* Tech Stack Box */}
-            <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40">
-              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4 flex items-center space-x-2">
-                <Code className="w-4 h-4 text-cyan-400" />
-                <span>Primary Technology Stack</span>
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {service.techStack.map((tech) => (
-                  <span key={tech} className="text-xs bg-zinc-900 border border-zinc-850 px-3 py-1 rounded-md text-zinc-300 font-semibold">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Performance Indicators */}
-            <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40">
-              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4 flex items-center space-x-2">
-                <Gauge className="w-4 h-4 text-violet-400" />
-                <span>Performance Quality</span>
-              </h3>
-              <ul className="space-y-2">
-                {service.whyUs.map((point, idx) => (
-                  <li key={idx} className="text-zinc-400 text-xs flex items-center space-x-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Contact/CTA Box */}
-        <div className="p-8 rounded-3xl border border-zinc-800 bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-10 md:p-14 text-center max-w-4xl mx-auto border border-cyan-500/10">
-          <h2 className="text-2xl sm:text-3.5xl font-black mb-3">Scale Your Business Performance Today</h2>
-          <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
-            Get a tailored proposal and layout mockup from our developers. Contact us for a free digital consultation.
-          </p>
-          <Link
-            href={`/contact?interest=${slug}`}
-            className="inline-flex items-center space-x-2 px-8 py-3.5 rounded-xl text-sm font-bold bg-cyan-500 text-white hover:bg-cyan-600 transition-all duration-300 shadow-lg shadow-cyan-500/10"
-          >
-            <span>Request Free Proposal</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+  return <ServiceDetailClient service={service} slug={slug} />;
 }
