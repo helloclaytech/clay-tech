@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SplashCursor from "@/components/SplashCursor";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({
@@ -37,7 +36,6 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-zinc-900 selection:bg-cyan-500/20 selection:text-white transition-colors duration-300">
         <ThemeProvider>
-          <SplashCursor />
           <Navbar />
           <main className="flex-grow pt-24">{children}</main>
           <Footer />

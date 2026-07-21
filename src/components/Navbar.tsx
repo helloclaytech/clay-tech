@@ -9,6 +9,9 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 import BubbleMenu, { MenuItem } from "./BubbleMenu";
+import dynamic from "next/dynamic";
+
+const SplashCursor = dynamic(() => import("./SplashCursor"), { ssr: false });
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -102,13 +105,14 @@ export default function Navbar() {
 
   return (
     <>
+      <SplashCursor />
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isAdminPage ? "block" : "hidden lg:block"
         } ${
           scrolled
-            ? "bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200/50 dark:border-zinc-800/50 backdrop-blur-md py-4"
-            : "bg-transparent py-6"
+            ? "bg-white/75 dark:bg-[#030308]/75 border-b border-zinc-200/10 dark:border-white/5 backdrop-blur-xl py-4 shadow-sm"
+            : "bg-white/30 dark:bg-[#030308]/30 border-b border-white/[0.03] dark:border-white/[0.02] backdrop-blur-md py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

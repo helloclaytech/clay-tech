@@ -123,15 +123,14 @@ export default function Footer() {
     >
       {/* Hyperspeed background layer */}
       <div className="absolute inset-0">
-        {/* Vignette + gradient so the light trails never fight with the copy */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,3,8,0.55)_65%,rgba(3,3,8,0.92)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030308]/60 to-[#030308]" />
-        
         {sceneRunning && (
           <div className="absolute inset-0 z-[1]" aria-hidden="true">
             <Hyperspeed effectOptions={HYPERSPEED_OPTIONS} />
           </div>
         )}
+        {/* Vignette + gradient so the light trails never fight with the copy */}
+        <div className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,3,8,0.4)_50%,rgba(3,3,8,0.95)_90%)] pointer-events-none" />
+        <div className="absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#030308]/75 to-[#030308] pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

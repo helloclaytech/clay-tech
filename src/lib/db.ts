@@ -51,7 +51,7 @@ export default async function dbConnect(): Promise<typeof mongoose | null> {
   } catch (e) {
     cached.promise = null;
     console.error("MongoDB connection failed:", e);
-    throw e;
+    return null;
   }
 
   return cached.conn;
