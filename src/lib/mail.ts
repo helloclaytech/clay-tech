@@ -181,8 +181,11 @@ export async function sendContactEmails(payload: ContactMailPayload): Promise<bo
     </html>
   `;
 
+  let adminSent = false;
+  let userSent = false;
+
+  // 1. Send notification to admin (contact.claytech@gmail.com)
   try {
-    // 1. Send notification to admin (contact.claytech@gmail.com)
     await transporter.sendMail({
       from: `"Clay Tech Leads" <${smtpUser}>`,
       to: "contact.claytech@gmail.com",
@@ -191,8 +194,14 @@ export async function sendContactEmails(payload: ContactMailPayload): Promise<bo
       html: adminHtml,
       replyTo: email, // Directly reply to client
     });
+    adminSent = true;
+    console.log("Admin notification email sent successfully.");
+  } catch (err: any) {
+    console.error("Failed to send admin notification email:", err.message);
+  }
 
-    // 2. Send Auto-Responder thank you to user
+  // 2. Send Auto-Responder thank you to user
+  try {
     await transporter.sendMail({
       from: `"Clay Tech Support" <${smtpUser}>`,
       to: email,
@@ -200,11 +209,11 @@ export async function sendContactEmails(payload: ContactMailPayload): Promise<bo
       text: `Hi ${name},\n\nThank you for reaching out to Clay Tech! We have received your proposal request.\nOur team is reviewing your requirements and will reply within 24 hours.\n\nBest regards,\nClay Tech Team`,
       html: userHtml,
     });
-
-    console.log(`Emails successfully sent to admin (contact.claytech@gmail.com) and user (${email})`);
-    return true;
+    userSent = true;
+    console.log(`User thank-you auto-responder email sent successfully to ${email}.`);
   } catch (err: any) {
-    console.error("Failed to send form submission emails:", err.message);
-    return false;
+    console.error("Failed to send user thank-you auto-responder email:", err.message);
   }
+
+  return adminSent || userSent;
 }

@@ -256,8 +256,7 @@ function ContactFormInner() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 bg-white/80 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-800/80 p-6 sm:p-10 rounded-3xl shadow-xl dark:shadow-black/40 backdrop-blur-md transition-all duration-300 relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-violet-600" />
-
+      
       {errorMessage && (
         <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-xs font-semibold">
           {errorMessage}
