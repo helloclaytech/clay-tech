@@ -107,18 +107,15 @@ const seoPages = [
 export default function Services() {
   return (
     <div className="relative py-16 md:py-24 overflow-hidden bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
-      {/* Background Animated Blob */}
       <div className="clay-blob clay-blob-hero" aria-hidden="true" />
 
-      {/* Dynamic Background Glow Rings */}
       <div className="absolute top-20 left-1/4 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] bg-gradient-to-tr from-cyan-500/10 to-violet-500/5 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none" />
       <div className="absolute bottom-40 right-1/4 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] bg-gradient-to-tr from-violet-500/10 to-pink-500/5 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-14">
         
-        {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 sm:mb-28">
-          <span className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase mb-6 shadow-sm">
+          <span className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase mb-6 shadow-sm font-jetbrains-mono tracking-wider">
             <Sparkles className="w-3.5 h-3.5 animate-pulse" />
             <span>Innovating Your Business</span>
           </span>
@@ -126,7 +123,7 @@ export default function Services() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight text-zinc-950 dark:text-white"
+            className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight text-zinc-950 dark:text-white font-space-grotesk"
           >
             Our Technology <span className="bg-gradient-to-r from-cyan-500 to-violet-600 bg-clip-text text-transparent">Services</span>
           </motion.h1>
@@ -140,7 +137,6 @@ export default function Services() {
           </motion.p>
         </div>
 
-        {/* Services Showcase Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-28">
           {servicesList.map((svc, idx) => {
             const Icon = svc.icon;
@@ -156,21 +152,19 @@ export default function Services() {
                   isLast ? "lg:col-span-3 lg:max-w-2xl lg:mx-auto lg:w-full" : ""
                 }`}
               >
-                {/* Neon accent top indicator */}
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-500 to-violet-600 opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div>
                   <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-6 bg-gradient-to-tr ${svc.color} group-hover:scale-105 transition-transform duration-300`}>
                     <Icon className="w-5.5 h-5.5" />
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-950 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-950 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors font-space-grotesk">
                     {svc.title}
                   </h2>
                   <p className="text-zinc-650 dark:text-zinc-400 text-sm leading-relaxed mb-6 font-medium">
                     {svc.desc}
                   </p>
                   
-                  {/* Features Bullet List */}
                   <ul className="space-y-3 mb-8 border-t border-zinc-200/60 dark:border-zinc-850 pt-6">
                     {svc.features.slice(0, 4).map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-center space-x-2.5 text-zinc-650 dark:text-zinc-300 text-xs sm:text-sm font-bold">
@@ -193,14 +187,15 @@ export default function Services() {
           })}
         </div>
 
-        {/* Target Industries Grid */}
-        <div className="py-20 border-t border-zinc-200/60 dark:border-white/5 mb-16">
+        <div className="clay-blob clay-blob-story" style={{ top: '55%', left: '-80px' }} aria-hidden="true" />
+
+        <div className="py-20 border-t border-zinc-200/60 dark:border-white/5 mb-16 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center space-x-1.5 px-3 py-1 bg-violet-500/10 border border-violet-500/20 text-xs font-bold text-violet-600 dark:text-violet-400 uppercase rounded-full mb-4">
+            <span className="inline-flex items-center space-x-1.5 px-3 py-1 bg-violet-500/10 border border-violet-500/20 text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase rounded-full mb-4 font-jetbrains-mono tracking-wider">
               <Activity className="w-3.5 h-3.5" />
               <span>Global Expertise</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black mb-4 text-zinc-950 dark:text-white">Industries We Serve</h2>
+            <h2 className="text-3xl sm:text-4xl font-black mb-4 text-zinc-955 dark:text-white font-space-grotesk">Industries We Serve</h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed font-medium">
               Customized software interfaces configured for specialized business verticals and user expectations.
             </p>
@@ -218,13 +213,12 @@ export default function Services() {
           </div>
         </div>
 
-        {/* SEO Landing Pages (16 Pages Catalog) */}
-        <div className="py-16 border border-zinc-200/60 dark:border-white/5 bg-zinc-50/40 dark:bg-zinc-900/10 backdrop-blur-md rounded-[32px] p-6 sm:p-10">
+        <div className="py-16 border border-zinc-200/60 dark:border-white/5 bg-zinc-50/40 dark:bg-zinc-900/10 backdrop-blur-md rounded-[32px] p-6 sm:p-10 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest shadow-sm">
+            <span className="px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest shadow-sm font-jetbrains-mono">
               SEO Hub
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black mt-4 mb-4 text-zinc-950 dark:text-white">Specialized Tech Frameworks</h2>
+            <h2 className="text-3xl sm:text-4xl font-black mt-4 mb-4 text-zinc-955 dark:text-white font-space-grotesk">Specialized Tech Frameworks</h2>
             <p className="text-zinc-605 dark:text-zinc-400 text-sm sm:text-base font-medium">
               Select an option below to view specific platform details, design processes, and tech integrations.
             </p>

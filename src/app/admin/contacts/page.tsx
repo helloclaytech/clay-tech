@@ -76,7 +76,6 @@ export default function AdminContacts() {
 
   return (
     <div className="space-y-10">
-      {/* Header */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
@@ -86,7 +85,6 @@ export default function AdminContacts() {
           <p className="text-zinc-500 text-xs sm:text-sm mt-1.5 font-medium">Review customer enquiries submitted through contact forms.</p>
         </div>
 
-        {/* Search Input */}
         <div className="relative w-full md:w-80">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-550" />
           <input
@@ -99,7 +97,6 @@ export default function AdminContacts() {
         </div>
       </div>
 
-      {/* Messages list */}
       {filteredMessages.length > 0 ? (
         <div className="space-y-6">
           <AnimatePresence mode="popLayout">
@@ -112,7 +109,6 @@ export default function AdminContacts() {
                 transition={{ duration: 0.3, delay: Math.min(idx * 0.05, 0.3) }}
                 className="p-6 rounded-3xl bg-zinc-950/40 border border-white/5 space-y-5 shadow-lg backdrop-blur-sm relative group"
               >
-                {/* Accent line on left */}
                 <div className="absolute left-0 top-6 bottom-6 w-0.5 bg-gradient-to-b from-cyan-500 to-violet-600 rounded-r-full" />
 
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
@@ -145,7 +141,6 @@ export default function AdminContacts() {
                   {msg.message}
                 </div>
 
-                {/* Card Actions */}
                 <div className="flex justify-end items-center gap-3">
                   <a
                     href={`mailto:${msg.email}?subject=Reply from Clay Tech&body=Hi ${msg.name},`}

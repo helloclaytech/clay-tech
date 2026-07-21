@@ -290,16 +290,13 @@ export default function Home() {
 
   return (
     <div className="relative overflow-hidden bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
-      {/* Background Orbs */}
       <div className="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-80 right-1/4 w-96 h-96 bg-purple-500/5 dark:bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Redesigned Hero Section */}
       <section className="relative pt-6 pb-12 md:pt-12 md:pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-            {/* Left Column (Hero Content) */}
             <div className="lg:col-span-7 flex flex-col items-start text-left relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
@@ -371,23 +368,17 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* Right Column (Visual Medallion & Orbits & Floating Badges) */}
             <div className="lg:col-span-5 flex items-center justify-center h-[420px] md:h-[480px] relative mt-10 lg:mt-0">
               <div className="absolute inset-0 bg-radial-gradient opacity-30 dark:opacity-20 pointer-events-none" />
 
-              {/* Orbits */}
               <div className="absolute w-[340px] h-[340px] md:w-[380px] md:h-[380px] rounded-full border border-dashed border-cyan-500/20 dark:border-cyan-500/10 animate-[spin_50s_linear_infinite]" />
               <div className="absolute w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-full border border-zinc-200 dark:border-zinc-800/80 animate-[spin_30s_linear_infinite_reverse]" />
 
-              {/* Orbit sphere accents */}
               <div className="absolute top-16 left-1/4 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-cyan-400 to-cyan-500 opacity-60 dark:opacity-80 animate-float" style={{ animationDelay: "1s" }} />
               <div className="absolute bottom-24 right-1/4 w-5 h-5 rounded-full bg-gradient-to-tr from-violet-500 to-indigo-500 opacity-50 dark:opacity-75 animate-float" style={{ animationDelay: "3s" }} />
               <div className="absolute top-1/2 right-6 w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-blue-400 to-blue-500 opacity-60 dark:opacity-80 animate-float" style={{ animationDelay: "2s" }} />
 
-              {/*
-                The Medallion: starts as an irregular, unshaped blob and settles into form
-                on load, then keeps a slow ambient morph forever after.
-              */}
+             
               <motion.div
                 initial={{
                   opacity: 0,
@@ -416,7 +407,6 @@ export default function Home() {
                 }}
                 className="relative overflow-hidden w-64 h-64 md:w-72 md:h-72 bg-gradient-to-tr from-cyan-400/20 via-blue-500/10 to-violet-500/30 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[inset_-10px_-10px_30px_rgba(255,255,255,0.25),_inset_10px_10px_30px_rgba(0,0,0,0.05),_10px_20px_40px_rgba(0,0,0,0.05),_0_0_50px_rgba(6,182,212,0.2)] dark:shadow-[inset_-10px_-10px_30px_rgba(255,255,255,0.05),_inset_10px_10px_30px_rgba(0,0,0,0.2),_10px_20px_40px_rgba(0,0,0,0.3),_0_0_50px_rgba(6,182,212,0.15)] flex items-center justify-center z-10"
               >
-                {/* Luminous Strands glowing animation background inside the circle */}
                 <div className="absolute inset-0 rounded-inherit overflow-hidden pointer-events-none z-0 opacity-60 dark:opacity-75 mix-blend-screen dark:mix-blend-lighten">
                   <Strands
                     colors={["#06B6D4", "#7C3AED", "#3B82F6"]}
@@ -436,10 +426,8 @@ export default function Home() {
                   />
                 </div>
 
-                {/* Reflection highlight */}
                 <div className="absolute top-[8%] left-[12%] w-[25%] h-[25%] rounded-full bg-white/40 blur-[2px] transform -rotate-45 z-10" />
 
-                {/* Embossed Logo Text inside the glass medallion */}
                 <div className="text-center select-none pointer-events-none z-10 flex flex-col items-center justify-center">
                   <Image
                     src="/images/logo-marks.webp"
@@ -448,15 +436,10 @@ export default function Home() {
                     height={106}
                     className="object-contain mb-2 dark:brightness-125"
                   />
-                  {/* <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-zinc-650/80 dark:text-zinc-300/80 block">
-                    CLAY TECH
-                  </span> */}
+                  
                 </div>
               </motion.div>
-
-              {/* Floating Badges */}
-
-              {/* Web Development Badge - Top Left */}
+ 
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -476,7 +459,6 @@ export default function Home() {
                 </div>
               </motion.div>
 
-              {/* AI Solutions Badge - Right Middle */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -496,7 +478,6 @@ export default function Home() {
                 </div>
               </motion.div>
 
-              {/* SEO & Marketing Badge - Left Bottom */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -516,7 +497,6 @@ export default function Home() {
                 </div>
               </motion.div>
 
-              {/* Performance Optimized Badge - Right Bottom */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -556,7 +536,6 @@ export default function Home() {
         />
       </div>
 
-      {/* What We Do Section */}
       <section className="py-16 border-t border-zinc-200 dark:border-zinc-900 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -586,7 +565,6 @@ export default function Home() {
                       <Icon className="w-8 h-8 sm:w-10 sm:h-10" />
                     </div>
                     <div className="flex-grow">
-                      {/* <span className="text-gradient-cyan-purple text-xs font-bold uppercase tracking-wider block mb-1">Service 0{idx + 1}</span> */}
                       <h3 className="text-zinc-900 dark:text-white text-2xl sm:text-3xl font-extrabold mb-3 tracking-tight">
                         {svc.title}
                       </h3>
@@ -635,10 +613,6 @@ export default function Home() {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
           <div className="text-center mb-16">
-            {/* <span className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-xs font-bold text-violet-600 dark:text-violet-400 uppercase mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Our Core Strengths</span>
-            </span> */}
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-tight">
               Why Choose{" "}
               <span className="bg-gradient-to-r from-cyan-500 to-violet-600 bg-clip-text text-transparent">
@@ -649,17 +623,14 @@ export default function Home() {
           </div>
 
           <div className="relative flex flex-col md:flex-row items-center md:items-start gap-12 md:gap-4">
-            {/* Left: circle cluster */}
             <div
               className="relative flex-shrink-0"
               style={{ width: "360px", height: "360px" }}
             >
-              {/* Halo circle, offset behind */}
               <div
                 className={`hidden md:block absolute rounded-full bg-gradient-to-br from-zinc-200/70 to-zinc-100/40 dark:from-zinc-800/50 dark:to-zinc-900/30 wcu-breathe-anim`}
                 style={{ width: "300px", height: "300px", right: "0px", top: "30px" }}
               />
-              {/* Main circle */}
               <div
                 className={`absolute rounded-full shadow-xl transition-all duration-500 flex items-center justify-center wcu-fade overflow-hidden border border-white/10 ${sectionInView ? "is-visible" : ""
                   } ${hoveredStrengthIndex !== null
@@ -668,7 +639,6 @@ export default function Home() {
                   }`}
                 style={{ width: "300px", height: "300px", left: "0px", top: "0px" }}
               >
-                {/* Embedded animated reflections */}
                 <div className="absolute top-[5%] left-[8%] w-[20%] h-[20%] rounded-full bg-white/20 blur-[1px] transform -rotate-45" />
 
                 <AnimatePresence mode="wait">
@@ -740,7 +710,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Right: four connected items */}
             <div className="flex-1 w-full flex flex-col gap-8 md:gap-10">
               {whyUs.map((item, idx) => {
                 const Icon = item.icon;
@@ -793,9 +762,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Our Process Section */}
       <section className="py-16 border-t border-zinc-200 dark:border-zinc-900 relative overflow-hidden">
-        {/* Glow decorative background elements */}
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
         <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-violet-500/10 blur-3xl pointer-events-none" />
 
@@ -807,7 +774,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* WebGL Circular Gallery Container */}
           <div className="relative w-full h-[450px] sm:h-[500px] md:h-[600px] mb-12 rounded-3xl overflow-hidden bg-zinc-50/20 dark:bg-zinc-900/10 border border-zinc-200/50 dark:border-zinc-800/30 backdrop-blur-md">
             <CircularGallery
               items={processGalleryItems}
@@ -825,11 +791,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Portfolio Section */}
       <section id="featured-projects" className="py-16 border-t border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[500px]">
-            {/* Left Column: Header and Filters */}
             <div className="lg:col-span-5 flex flex-col items-start text-left">
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6 text-zinc-900 dark:text-white leading-tight">
                 Our Featured <span className="text-gradient-cyan-purple">Projects</span>
@@ -838,7 +802,6 @@ export default function Home() {
                 Explore some of our recently deployed customer portals and client applications. Use the tabs below to filter the showcase.
               </p>
 
-              {/* Filter tabs */}
               <div className="flex flex-wrap items-center gap-2 mb-4 w-full">
                 {categories.map((cat) => (
                   <button
@@ -855,7 +818,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column: Card Swap Container */}
             <div className="lg:col-span-7 flex justify-center items-center w-full relative h-[480px] overflow-visible">
               <div className="relative w-[340px] sm:w-[480px] h-[360px] sm:h-[400px] overflow-visible">
                 <CardSwap
@@ -913,7 +875,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
       <section className="py-16 border-t border-zinc-200 dark:border-zinc-900 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -936,7 +897,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ Section */}
       <section className="py-16 border-t border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 relative">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
@@ -985,7 +945,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Banner */}
       <section className="py-16 relative overflow-hidden border-t border-zinc-200 dark:border-zinc-900">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="glow-card rounded-3xl p-10 md:p-16 text-center relative overflow-hidden bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-950">

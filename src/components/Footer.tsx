@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Instagram, MousePointer2, Zap, ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 import "./Footer.css";
 
 // Hyperspeed is WebGL/three.js — must stay client-only and out of the SSR bundle.
@@ -52,10 +53,17 @@ const COMPANY = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isAdminPage = pathname.startsWith("/admin");
+
   const footerRef = useRef(null);
   const [cursorEnabled, setCursorEnabled] = useState(true);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [renderHyperspeed, setRenderHyperspeed] = useState(false);
+
+  if (isAdminPage) {
+    return null;
+  }
 
   // Site-wide interactive cursor preference (unchanged from before)
   useEffect(() => {
@@ -121,21 +129,18 @@ export default function Footer() {
       ref={footerRef}
       className="relative overflow-hidden bg-[#030308] pt-24 pb-8 border-t border-white/5"
     >
-      {/* Hyperspeed background layer */}
       <div className="absolute inset-0">
         {sceneRunning && (
           <div className="absolute inset-0 z-[1]" aria-hidden="true">
             <Hyperspeed effectOptions={HYPERSPEED_OPTIONS} />
           </div>
         )}
-        {/* Vignette + gradient so the light trails never fight with the copy */}
         <div className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,3,8,0.4)_50%,rgba(3,3,8,0.95)_90%)] pointer-events-none" />
         <div className="absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#030308]/75 to-[#030308] pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14">
-          {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center mb-5 group w-fit">
               <Image
@@ -180,13 +185,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
           <FooterColumn heading="~/services" links={SERVICES} />
 
-          {/* Company */}
           <FooterColumn heading="~/company" links={COMPANY} />
 
-          {/* Display settings */}
           <div>
             <h4 className="ct-footer-mono text-cyan-400/80 text-xs tracking-wider mb-4">
               ~/display
@@ -206,7 +208,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Status bar */}
         <div className="border-t border-white/5 pt-7 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 ct-footer-mono text-[11px] tracking-wider text-zinc-500">
             <span

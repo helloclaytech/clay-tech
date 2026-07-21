@@ -167,7 +167,6 @@ export default function About() {
 
       <div className="clay-grain" />
 
-      {/* HERO */}
       <section className="relative px-4 sm:px-6 lg:px-8 pt-24 pb-20 md:pt-32 md:pb-28">
         <div className="clay-blob clay-blob-hero" aria-hidden="true" />
         <div className="max-w-5xl mx-auto relative z-10">
@@ -208,7 +207,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* MARQUEE */}
       <div className="relative border-y overflow-hidden py-4 border-zinc-200/80 dark:border-zinc-900">
         <div className="clay-marquee-track clay-mono text-xs uppercase text-zinc-500 dark:text-zinc-500 font-bold">
           {[...Array(2)].map((_, rep) => (
@@ -223,7 +221,6 @@ export default function About() {
         </div>
       </div>
 
-      {/* STORY + MISSION/VISION */}
       <section ref={storyRef} className="relative px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="clay-blob clay-blob-story" aria-hidden="true" />
         <div className="max-w-6xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
@@ -287,7 +284,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* CORE VALUES */}
       <section ref={valuesRef} className="relative px-4 sm:px-6 lg:px-8 py-16 md:py-20 border-t border-zinc-200/85 dark:border-zinc-900">
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -328,7 +324,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* CTA */}
       <section ref={ctaRef} className="relative px-4 sm:px-6 lg:px-8 py-20 md:py-24 text-center border-t border-zinc-200/85 dark:border-zinc-900">
         <div className="clay-blob clay-blob-cta" aria-hidden="true" />
         <div className={`relative z-10 max-w-xl mx-auto clay-reveal ${ctaVisible ? "is-in" : ""}`}>

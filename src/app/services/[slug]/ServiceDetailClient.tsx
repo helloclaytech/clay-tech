@@ -25,14 +25,15 @@ interface ServiceDetailClientProps {
 export default function ServiceDetailClient({ service, slug }: ServiceDetailClientProps) {
   return (
     <div className="relative py-12 md:py-20 overflow-hidden bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
-      {/* Background neon orbs */}
+      <div className="clay-blob clay-blob-hero" aria-hidden="true" />
+      <div className="clay-blob clay-blob-story" style={{ top: '35%', right: '-80px' }} aria-hidden="true" />
+
       <div className="absolute top-20 right-0 w-[400px] h-[400px] bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-20 left-0 w-[400px] h-[400px] bg-purple-500/5 dark:bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Navigation Breadcrumb */}
-        <div className="text-zinc-500 text-xs sm:text-sm mb-10 flex items-center space-x-2 font-bold select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-14">
+
+        <div className="text-zinc-500 text-[11px] font-bold uppercase tracking-wider mb-10 flex items-center space-x-2 select-none font-jetbrains-mono">
           <Link href="/" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <Link href="/services" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Services</Link>
@@ -40,9 +41,8 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
           <span className="text-zinc-400 dark:text-zinc-300 truncate">{service.headline}</span>
         </div>
 
-        {/* Hero Header */}
         <div className="max-w-4xl mb-16 sm:mb-24">
-          <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest mb-6 shadow-sm">
+          <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider mb-6 shadow-sm font-jetbrains-mono">
             <Sparkles className="w-3.5 h-3.5 animate-pulse" />
             <span>Specialized Agency Blueprint</span>
           </span>
@@ -50,7 +50,7 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-6xl font-black tracking-tight text-zinc-950 dark:text-white mb-6 leading-tight"
+            className="text-4xl sm:text-6xl font-black tracking-tight text-zinc-955 dark:text-white mb-6 leading-tight font-space-grotesk"
           >
             {service.headline}
           </motion.h1>
@@ -72,13 +72,11 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
           </motion.p>
         </div>
 
-        {/* Feature Grid and Specs */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-24">
-          {/* Main Deliverables Card */}
           <div className="lg:col-span-2 p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/10 backdrop-blur-md space-y-6 shadow-lg relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-500 to-violet-600" />
-            
-            <h2 className="text-xl sm:text-2xl font-black text-zinc-950 dark:text-white mb-2">Core Service Deliverables</h2>
+
+            <h2 className="text-xl sm:text-2xl font-black text-zinc-955 dark:text-white mb-2 font-space-grotesk">Core Service Deliverables</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5 pt-4">
               {service.features.map((feature, idx) => (
                 <motion.div
@@ -98,11 +96,9 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
             </div>
           </div>
 
-          {/* Technical Specs sidebar */}
           <div className="space-y-6">
-            {/* Tech Stack Box */}
             <div className="p-6 rounded-3xl border border-zinc-200 dark:border-zinc-850 bg-white/60 dark:bg-zinc-950/40 shadow-md">
-              <h3 className="text-zinc-950 dark:text-white font-black text-xs uppercase tracking-widest mb-5 flex items-center space-x-2.5">
+              <h3 className="text-zinc-955 dark:text-white font-black text-xs uppercase tracking-widest mb-5 flex items-center space-x-2.5 font-space-grotesk">
                 <Code className="w-4.5 h-4.5 text-cyan-600 dark:text-cyan-400" />
                 <span>Primary Technology Stack</span>
               </h3>
@@ -115,9 +111,8 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
               </div>
             </div>
 
-            {/* Performance Indicators */}
             <div className="p-6 rounded-3xl border border-zinc-200 dark:border-zinc-850 bg-white/60 dark:bg-zinc-950/40 shadow-md">
-              <h3 className="text-zinc-950 dark:text-white font-black text-xs uppercase tracking-widest mb-5 flex items-center space-x-2.5">
+              <h3 className="text-zinc-955 dark:text-white font-black text-xs uppercase tracking-widest mb-5 flex items-center space-x-2.5 font-space-grotesk">
                 <Gauge className="w-4.5 h-4.5 text-violet-600 dark:text-violet-400" />
                 <span>Performance Quality</span>
               </h3>
@@ -133,7 +128,6 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
           </div>
         </div>
 
-        {/* Contact/CTA Box */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -143,7 +137,7 @@ export default function ServiceDetailClient({ service, slug }: ServiceDetailClie
         >
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-violet-600" />
 
-          <h2 className="text-2xl sm:text-4xl font-black mb-4 text-zinc-950 dark:text-white leading-tight">Scale Your Business Performance Today</h2>
+          <h2 className="text-2xl sm:text-4xl font-black mb-4 text-zinc-955 dark:text-white leading-tight font-space-grotesk">Scale Your Business Performance Today</h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 font-medium">
             Get a tailored proposal and layout mockup from our developers. Contact us for a free digital consultation.
           </p>

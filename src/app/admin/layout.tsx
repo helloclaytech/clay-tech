@@ -91,11 +91,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="min-h-screen bg-[#030308] text-zinc-100 flex flex-col lg:flex-row relative">
-      {/* Background radial highlights */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-500/5 to-violet-500/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-violet-500/5 to-pink-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Mobile Top Bar */}
       <header className="lg:hidden h-16 bg-[#030308]/80 border-b border-white/5 flex items-center justify-between px-6 sticky top-0 z-40 backdrop-blur-xl">
         <div className="flex items-center space-x-2">
           <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-violet-600 flex items-center justify-center">
@@ -111,12 +109,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </button>
       </header>
 
-      {/* Sidebar Navigation */}
       <aside className={`fixed inset-y-0 left-0 w-64 bg-[#080810]/70 border-r border-white/5 backdrop-blur-xl z-30 transition-transform duration-300 transform lg:translate-x-0 lg:static flex flex-col justify-between p-6 ${
         mobileMenuOpen ? "translate-x-0 pt-20 lg:pt-6" : "-translate-x-full lg:translate-x-0"
       }`}>
         <div>
-          {/* Brand header */}
           <div className="hidden lg:flex items-center space-x-2.5 pb-6 border-b border-white/5 mb-8">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
               <Sparkles className="w-4 h-4 text-white" />
@@ -127,7 +123,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
           </div>
 
-          {/* Navigation link list */}
           <nav className="space-y-1.5">
             {sidebarLinks.map((link) => {
               const Icon = link.icon;
@@ -150,7 +145,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </nav>
         </div>
 
-        {/* User Card & Logout block */}
         <div className="space-y-5 pt-6 border-t border-white/5">
           <div className="flex items-center space-x-3 px-2">
             <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-zinc-800 to-zinc-700 flex items-center justify-center text-zinc-300 border border-white/10 relative">
@@ -175,7 +169,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* Mobile Overlay */}
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
@@ -183,7 +176,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         />
       )}
 
-      {/* Main Dashboard panel */}
       <main className="flex-1 p-6 sm:p-10 relative overflow-y-auto z-10">
         <div className="max-w-6xl mx-auto">{children}</div>
       </main>

@@ -256,7 +256,6 @@ function ContactFormInner() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 bg-white/80 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-800/80 p-6 sm:p-10 rounded-3xl shadow-xl dark:shadow-black/40 backdrop-blur-md transition-all duration-300 relative overflow-hidden">
-      {/* Visual top accent bar */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-violet-600" />
 
       {errorMessage && (
@@ -265,7 +264,6 @@ function ContactFormInner() {
         </div>
       )}
 
-      {/* Row 1: Name & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="space-y-1.5">
           <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Your Name *</label>
@@ -297,7 +295,6 @@ function ContactFormInner() {
         </div>
       </div>
 
-      {/* Row 2: Phone & Company */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="space-y-1.5">
           <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Phone Number</label>
@@ -327,7 +324,6 @@ function ContactFormInner() {
         </div>
       </div>
 
-      {/* Checkboxes: Services Interested */}
       <div className="space-y-3">
         <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">Services Interested</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -358,9 +354,7 @@ function ContactFormInner() {
         </div>
       </div>
 
-       {/* Row 3: Budget & Timeline Selectors */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {/* Budget */}
         <CustomSelect
           label="Estimated Budget"
           value={budget}
@@ -370,7 +364,6 @@ function ContactFormInner() {
           icon={<DollarSign className="w-4 h-4 text-zinc-400 dark:text-zinc-550" />}
         />
 
-        {/* Timeline */}
         <CustomSelect
           label="Target Timeline"
           value={timeline}
@@ -381,7 +374,6 @@ function ContactFormInner() {
         />
       </div>
 
-      {/* Textarea: Details */}
       <div className="space-y-1.5">
         <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Project Details / Message</label>
         <div className="relative">
@@ -396,7 +388,6 @@ function ContactFormInner() {
         </div>
       </div>
 
-      {/* Submit Button */}
       <button
         type="submit"
         disabled={isSubmitting}
@@ -421,12 +412,10 @@ function ContactFormInner() {
 export default function Contact() {
   return (
     <div className="relative py-10 md:py-16 overflow-hidden">
-      {/* Background decoration */}
       <div className="absolute top-20 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-20 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-bold text-cyan-400 uppercase mb-4">
             <Sparkles className="w-3.5 h-3.5" />
@@ -441,7 +430,6 @@ export default function Contact() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start max-w-6xl mx-auto">
-          {/* Form Side */}
           <div className="lg:col-span-2">
             <Suspense
               fallback={
@@ -455,9 +443,7 @@ export default function Contact() {
             </Suspense>
           </div>
 
-          {/* Details Sidebar & Map Side */}
           <div className="space-y-6">
-            {/* Quick Contacts Block */}
             <div className="p-6 rounded-2xl bg-zinc-50/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 space-y-6 shadow-md">
               <h3 className="text-zinc-900 dark:text-white text-base font-bold">Office Channels</h3>
               
@@ -489,7 +475,6 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Real Google Maps Embed */}
             <div className="relative rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden h-64 shadow-md group">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.971775191834!2d77.5683935!3d12.973491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1607b1bb3ef9%3A0xe54d629a8f4c4b5d!2sBharath%20Nagar%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1710928424911!5m2!1sen!2sin"
@@ -501,14 +486,12 @@ export default function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="grayscale opacity-80 dark:opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
               />
-              {/* Overlay Label */}
               <div className="absolute bottom-3 left-3 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md px-3 py-1.5 border border-zinc-200/50 dark:border-zinc-800/50 rounded-lg flex items-center space-x-1.5 shadow-md pointer-events-none">
                 <MapPin className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400 animate-pulse animate-duration-1000" />
                 <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-350">Bharath Nagar, Bengaluru</span>
               </div>
             </div>
 
-            {/* Social channels links footer */}
             <div className="flex items-center justify-center space-x-3 p-4 rounded-xl bg-zinc-100/40 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900 shadow-sm">
               <a href="https://www.instagram.com/clay_.tech?igsh=c3pxaGhhejlqcW9y&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-pink-500 transition-colors">
                 <Instagram className="w-4 h-4" />

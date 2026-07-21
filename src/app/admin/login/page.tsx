@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, ShieldAlert, Loader2, ArrowLeft, Lock, User } from "lucide-react";
+import { KeyRound, ShieldAlert, Loader2, ArrowLeft, Lock, User, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -11,6 +11,7 @@ export default function AdminLogin() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -42,8 +43,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-[#030308]">
-      {/* Background neon orbs */}
+    <div className="min-h-screen flex items-center justify-center px-4 pt-28 pb-12 relative overflow-hidden bg-[#030308]">
       <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
 
@@ -91,7 +91,7 @@ export default function AdminLogin() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full pl-11 pr-4 py-3.5 bg-zinc-950/60 focus:bg-zinc-950 border border-zinc-850 focus:border-cyan-500/40 text-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/5 placeholder-zinc-600 transition-all duration-200"
-                placeholder="e.g. admin"
+                placeholder="Name"
               />
             </div>
           </div>
@@ -101,13 +101,21 @@ export default function AdminLogin() {
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 bg-zinc-950/60 focus:bg-zinc-950 border border-zinc-850 focus:border-cyan-500/40 text-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/5 placeholder-zinc-600 transition-all duration-200"
-                placeholder="e.g. admin123"
+                className="w-full pl-11 pr-10 py-3.5 bg-zinc-950/60 focus:bg-zinc-950 border border-zinc-850 focus:border-cyan-500/40 text-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/5 placeholder-zinc-600 transition-all duration-200"
+                placeholder="Password"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-350 transition-colors p-1"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
           </div>
 
@@ -126,10 +134,6 @@ export default function AdminLogin() {
             )}
           </button>
         </form>
-
-        <div className="mt-8 pt-6 border-t border-white/5 text-center text-[10px] text-zinc-500 font-bold uppercase tracking-widest select-none">
-          Demo login: <span className="text-cyan-400">admin</span> / <span className="text-cyan-400">admin123</span>
-        </div>
       </motion.div>
     </div>
   );

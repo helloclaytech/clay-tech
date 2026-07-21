@@ -73,7 +73,6 @@ export default function AdminOverview() {
 
   return (
     <div className="space-y-10">
-      {/* Header section */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-black text-white tracking-tight">Dashboard Overview</h1>
@@ -89,7 +88,6 @@ export default function AdminOverview() {
         </button>
       </div>
 
-      {/* Grid of Status Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {statCards.map((card, idx) => {
           const Icon = card.icon;
@@ -111,9 +109,7 @@ export default function AdminOverview() {
         })}
       </div>
 
-      {/* Detailed charts logs */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Side: Page views rankings */}
         <div className="lg:col-span-2 p-6 rounded-3xl bg-zinc-950/40 border border-white/5 space-y-6 shadow-xl backdrop-blur-sm">
           <h2 className="text-white text-base font-black flex items-center space-x-2.5">
             <TrendingUp className="w-5 h-5 text-cyan-400" />
@@ -148,7 +144,6 @@ export default function AdminOverview() {
           </div>
         </div>
 
-        {/* Right Side: Quick summary details */}
         <div className="p-6 rounded-3xl bg-zinc-950/40 border border-white/5 space-y-6 flex flex-col justify-between shadow-xl backdrop-blur-sm">
           <div className="space-y-5">
             <h3 className="text-white text-base font-black">System Status</h3>

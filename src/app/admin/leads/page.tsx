@@ -102,7 +102,6 @@ export default function AdminLeads() {
 
   return (
     <div className="space-y-10">
-      {/* Header */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
@@ -112,9 +111,7 @@ export default function AdminLeads() {
           <p className="text-zinc-500 text-xs sm:text-sm mt-1.5 font-medium">Review budgets, timelines, and services requested by prospects.</p>
         </div>
 
-        {/* Filters Group */}
         <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
-          {/* Search */}
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-550" />
             <input
@@ -128,7 +125,6 @@ export default function AdminLeads() {
         </div>
       </div>
 
-      {/* Tabs Filter */}
       <div className="flex space-x-1.5 bg-zinc-900/50 p-1.5 rounded-2xl border border-white/5 w-fit">
         {["All", ...statusOptions].map((tab) => {
           const count = tab === "All" ? leads.length : leads.filter((l) => l.status === tab).length;
@@ -149,7 +145,6 @@ export default function AdminLeads() {
         })}
       </div>
 
-      {/* Leads List */}
       {filteredLeads.length > 0 ? (
         <div className="space-y-6">
           <AnimatePresence mode="popLayout">
@@ -162,14 +157,12 @@ export default function AdminLeads() {
                 transition={{ duration: 0.3, delay: Math.min(idx * 0.05, 0.3) }}
                 className="p-6 rounded-3xl bg-zinc-950/40 border border-white/5 space-y-6 shadow-lg backdrop-blur-sm relative"
               >
-                {/* Accent line on left based on status */}
                 <div className={`absolute left-0 top-6 bottom-6 w-0.5 rounded-r-full ${
                   lead.status === "New" ? "bg-cyan-500" :
                   lead.status === "In Progress" ? "bg-violet-500" :
                   lead.status === "Contacted" ? "bg-blue-500" : "bg-emerald-500"
                 }`} />
 
-                {/* Header row */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
                   <div>
                     <h3 className="text-white text-lg font-extrabold">{lead.name}</h3>
@@ -178,7 +171,6 @@ export default function AdminLeads() {
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
-                    {/* Status Editor */}
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Status:</span>
                       <div className="relative">
@@ -211,9 +203,7 @@ export default function AdminLeads() {
                   </div>
                 </div>
 
-                {/* Core Parameters Row */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
-                  {/* Contact info */}
                   <div className="space-y-2.5">
                     <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest block">Channels</span>
                     <a href={`mailto:${lead.email}`} className="flex items-center space-x-2 text-zinc-400 hover:text-cyan-400 font-bold truncate">
@@ -229,7 +219,6 @@ export default function AdminLeads() {
                     )}
                   </div>
 
-                  {/* Project Scale */}
                   <div className="space-y-2.5">
                     <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest block">Project Parameters</span>
                     <p className="text-zinc-300 font-bold flex items-center gap-1.5">
@@ -238,7 +227,6 @@ export default function AdminLeads() {
                     <p className="text-zinc-400 font-bold">Timeline: {lead.timeline || "Not Specified"}</p>
                   </div>
 
-                  {/* Services Checkbox lists */}
                   <div className="space-y-2.5">
                     <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest block">Services Requested</span>
                     <div className="flex flex-wrap gap-1.5">
@@ -255,7 +243,6 @@ export default function AdminLeads() {
                   </div>
                 </div>
 
-                {/* Message Details */}
                 {lead.details && (
                   <div className="p-4.5 rounded-2xl bg-zinc-950/60 border border-white/[0.03] text-xs sm:text-sm text-zinc-350 leading-relaxed flex items-start space-x-3 select-text">
                     <FileText className="w-4.5 h-4.5 text-cyan-400 flex-shrink-0 mt-0.5" />

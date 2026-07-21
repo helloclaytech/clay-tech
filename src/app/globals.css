@@ -30,6 +30,9 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-outfit: var(--font-outfit);
+  --font-space-grotesk: var(--font-space-grotesk);
+  --font-jetbrains-mono: var(--font-jetbrains-mono);
+  --font-manrope: var(--font-manrope);
   --color-cyan-500: lab(44 29.72 -87.9);
   --color-cyan-600: lab(44 29.72 -87.9);
 }

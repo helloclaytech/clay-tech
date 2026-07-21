@@ -40,7 +40,6 @@ function ThankYouContent() {
 
   return (
     <div className="relative min-h-[75vh] flex items-center justify-center py-16 px-4 overflow-hidden bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
-      {/* Background glow effects */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] bg-gradient-to-tr from-cyan-500/10 to-violet-500/10 rounded-full blur-[100px] sm:blur-[120px] pointer-events-none" />
 
       <motion.div
@@ -49,7 +48,6 @@ function ThankYouContent() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="relative z-10 w-full max-w-2xl text-center"
       >
-        {/* Animated Check Icon */}
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
@@ -59,7 +57,6 @@ function ThankYouContent() {
           <CheckCircle className="w-10 h-10" />
         </motion.div>
 
-        {/* Narrative / Title */}
         <motion.h1
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -78,7 +75,6 @@ function ThankYouContent() {
           We have received your request. Our engineering team is already analyzing your parameters to draft a customized technical blueprint.
         </motion.p>
 
-        {/* Step Timeline */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -116,7 +112,6 @@ function ThankYouContent() {
           </div>
         </motion.div>
 
-        {/* Buttons / Actions */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
