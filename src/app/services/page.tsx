@@ -107,6 +107,9 @@ const seoPages = [
 export default function Services() {
   return (
     <div className="relative py-16 md:py-24 overflow-hidden bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
+      {/* Background Animated Blob */}
+      <div className="clay-blob clay-blob-hero" aria-hidden="true" />
+
       {/* Dynamic Background Glow Rings */}
       <div className="absolute top-20 left-1/4 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] bg-gradient-to-tr from-cyan-500/10 to-violet-500/5 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none" />
       <div className="absolute bottom-40 right-1/4 w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] bg-gradient-to-tr from-violet-500/10 to-pink-500/5 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none" />

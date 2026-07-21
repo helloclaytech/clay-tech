@@ -89,7 +89,7 @@ export default function Navbar() {
   const isAdminPage = pathname.startsWith("/admin");
 
   const bubbleLogo = (
-    <div className="flex items-center space-x-1.5 select-none">
+    <div className="flex items-center space-x-1.5 select-none font-outfit">
       <Image
         src="/images/logo-marks.webp"
         alt="Clay Tech Logo"
@@ -97,7 +97,7 @@ export default function Navbar() {
         height={32}
         className="object-contain"
       />
-      <span className="text-sm font-bold tracking-tight text-zinc-900 dark:text-white">
+      <span className="text-sm font-black tracking-tight text-zinc-900 dark:text-white">
         Clay <span className="text-cyan-600 dark:text-cyan-400">Tech</span>
       </span>
     </div>
@@ -107,28 +107,32 @@ export default function Navbar() {
     <>
       <SplashCursor />
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 md:px-8 ${
           isAdminPage ? "block" : "hidden lg:block"
         } ${
-          scrolled
-            ? "bg-white/75 dark:bg-[#030308]/75 border-b border-zinc-200/10 dark:border-white/5 backdrop-blur-xl py-4 shadow-sm"
-            : "bg-white/30 dark:bg-[#030308]/30 border-b border-white/[0.03] dark:border-white/[0.02] backdrop-blur-md py-5"
+          scrolled ? "pt-3" : "pt-5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className={`w-full max-w-7xl mx-auto rounded-2xl transition-all duration-300 border backdrop-blur-xl ${
+            scrolled
+              ? "bg-white/75 dark:bg-[#030308]/80 border-zinc-200/20 dark:border-white/10 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] px-6 py-2.5"
+              : "bg-white/30 dark:bg-[#030308]/40 border-white/10 dark:border-white/5 px-6 py-4 shadow-sm"
+          }`}
+        >
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2 group">
+            <Link href="/" className="flex items-center space-x-2.5 group">
               <div className="relative flex items-center justify-center overflow-hidden transition-transform duration-300 hover:scale-105">
                 <Image
                   src="/images/logo-marks.webp"
                   alt="Clay Tech Logo"
-                  width={50}
-                  height={50}
-                  className="object-contain"
+                  width={48}
+                  height={48}
+                  className="object-contain dark:brightness-110"
                 />
               </div>
-              <span className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              <span className="text-lg font-black font-outfit tracking-tight text-zinc-900 dark:text-white">
                 Clay <span className="text-cyan-600 dark:text-cyan-400 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors">Tech</span>
               </span>
             </Link>
@@ -142,7 +146,7 @@ export default function Navbar() {
                     <Link
                       key={link.name}
                       href={link.href}
-                      className={`relative text-sm font-medium transition-colors hover:text-cyan-600 dark:hover:text-cyan-400 ${
+                      className={`relative text-xs font-bold uppercase tracking-wider transition-colors hover:text-cyan-600 dark:hover:text-cyan-400 ${
                         isActive ? "text-cyan-600 dark:text-cyan-400" : "text-zinc-600 dark:text-zinc-400"
                       }`}
                     >
@@ -161,7 +165,7 @@ export default function Navbar() {
             )}
 
             {/* CTA / Portal buttons */}
-            <div className="hidden lg:flex items-center space-x-4">
+            <div className="hidden lg:flex items-center space-x-5">
               {!isAdminPage ? (
                 <>
                   <Link
@@ -173,7 +177,7 @@ export default function Navbar() {
                   
                   <Link
                     href="/contact"
-                    className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-lg text-xs font-bold bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white transition-all duration-300 shadow-md shadow-cyan-500/10 hover:shadow-cyan-500/20 hover:scale-[1.02]"
+                    className="inline-flex items-center space-x-2 px-4.5 py-2.5 rounded-xl text-xs font-black bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white transition-all duration-300 shadow-md shadow-cyan-500/10 hover:shadow-cyan-500/20 hover:scale-[1.02]"
                   >
                     <span>Let&apos;s Talk</span>
                     <ArrowRight className="w-3.5 h-3.5" />

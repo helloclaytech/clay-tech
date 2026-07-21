@@ -29,6 +29,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-outfit: var(--font-outfit);
   --color-cyan-500: lab(44 29.72 -87.9);
   --color-cyan-600: lab(44 29.72 -87.9);
 }
@@ -179,3 +180,43 @@ body {
 .active-pulse {
   animation: pulse-glow 2s infinite;
 }
+
+/* ── Clay-Blob Styling & Animations ── */
+@keyframes clay-morph {
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; }
+  34% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; }
+  67% { border-radius: 35% 65% 55% 45% / 60% 35% 65% 40%; }
+}
+
+@keyframes clay-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-14px, 10px) scale(1.05); }
+}
+
+@keyframes clay-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+.clay-blob {
+  position: absolute;
+  background: radial-gradient(circle at 32% 30%, #06b6d4 0%, #7c3aed 65%, transparent 100%);
+  filter: blur(8px);
+  animation: clay-morph 11s ease-in-out infinite, clay-drift 13s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.clay-blob-hero {
+  width: 420px;
+  height: 420px;
+  top: -80px;
+  right: -60px;
+  opacity: 0.15;
+  transition: opacity 0.3s ease;
+}
+
+.dark .clay-blob-hero {
+  opacity: 0.35;
+}
+

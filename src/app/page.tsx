@@ -52,8 +52,8 @@ import { FaAws } from "react-icons/fa";
 import { TbBrandOpenai } from "react-icons/tb";
 
 const technologies = [
-  "Next.js", "React", "Angular", "Node.js", "Express", 
-  "MongoDB", "TypeScript", "Tailwind CSS", "AWS", 
+  "Next.js", "React", "Angular", "Node.js", "Express",
+  "MongoDB", "TypeScript", "Tailwind CSS", "AWS",
   "Vercel", "OpenAI", "Google Cloud"
 ];
 
@@ -298,7 +298,7 @@ export default function Home() {
       <section className="relative pt-6 pb-12 md:pt-12 md:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
+
             {/* Left Column (Hero Content) */}
             <div className="lg:col-span-7 flex flex-col items-start text-left relative z-10">
               <motion.div
@@ -320,7 +320,7 @@ export default function Home() {
               >
                 Raw ideas,<br />
                 <span className="relative inline-block text-cyan-600 dark:text-cyan-400">
-                  <TextType 
+                  <TextType
                     text={["shaped.", "engineered.", "launched.", "scaled."]}
                     as="span"
                     typingSpeed={80}
@@ -374,11 +374,11 @@ export default function Home() {
             {/* Right Column (Visual Medallion & Orbits & Floating Badges) */}
             <div className="lg:col-span-5 flex items-center justify-center h-[420px] md:h-[480px] relative mt-10 lg:mt-0">
               <div className="absolute inset-0 bg-radial-gradient opacity-30 dark:opacity-20 pointer-events-none" />
-              
+
               {/* Orbits */}
               <div className="absolute w-[340px] h-[340px] md:w-[380px] md:h-[380px] rounded-full border border-dashed border-cyan-500/20 dark:border-cyan-500/10 animate-[spin_50s_linear_infinite]" />
               <div className="absolute w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-full border border-zinc-200 dark:border-zinc-800/80 animate-[spin_30s_linear_infinite_reverse]" />
-              
+
               {/* Orbit sphere accents */}
               <div className="absolute top-16 left-1/4 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-cyan-400 to-cyan-500 opacity-60 dark:opacity-80 animate-float" style={{ animationDelay: "1s" }} />
               <div className="absolute bottom-24 right-1/4 w-5 h-5 rounded-full bg-gradient-to-tr from-violet-500 to-indigo-500 opacity-50 dark:opacity-75 animate-float" style={{ animationDelay: "3s" }} />
@@ -438,7 +438,7 @@ export default function Home() {
 
                 {/* Reflection highlight */}
                 <div className="absolute top-[8%] left-[12%] w-[25%] h-[25%] rounded-full bg-white/40 blur-[2px] transform -rotate-45 z-10" />
-                
+
                 {/* Embossed Logo Text inside the glass medallion */}
                 <div className="text-center select-none pointer-events-none z-10 flex flex-col items-center justify-center">
                   <Image
@@ -455,7 +455,7 @@ export default function Home() {
               </motion.div>
 
               {/* Floating Badges */}
-              
+
               {/* Web Development Badge - Top Left */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -542,7 +542,7 @@ export default function Home() {
 
       </section>
 
-       <div className="border-y border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 py-6 overflow-hidden relative">
+      <div className="border-y border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 py-6 overflow-hidden relative">
         <LogoLoop
           logos={techLogos}
           speed={35}
@@ -600,7 +600,7 @@ export default function Home() {
             })}
           </ScrollStack>
         </div>
-      </section>    
+      </section>
       <section className="py-16 border-t border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 relative overflow-hidden">
         <style>{`
           @keyframes wcu-fade-up {
@@ -661,13 +661,11 @@ export default function Home() {
               />
               {/* Main circle */}
               <div
-                className={`absolute rounded-full shadow-xl transition-all duration-500 flex items-center justify-center wcu-fade overflow-hidden border border-white/10 ${
-                  sectionInView ? "is-visible" : ""
-                } ${
-                  hoveredStrengthIndex !== null
+                className={`absolute rounded-full shadow-xl transition-all duration-500 flex items-center justify-center wcu-fade overflow-hidden border border-white/10 ${sectionInView ? "is-visible" : ""
+                  } ${hoveredStrengthIndex !== null
                     ? `bg-gradient-to-br ${whyUs[hoveredStrengthIndex].ring} scale-[1.03] shadow-2xl`
                     : "bg-gradient-to-br from-violet-600 to-purple-800"
-                }`}
+                  }`}
                 style={{ width: "300px", height: "300px", left: "0px", top: "0px" }}
               >
                 {/* Embedded animated reflections */}
@@ -755,37 +753,32 @@ export default function Home() {
                     onMouseLeave={() => setHoveredStrengthIndex(null)}
                   >
                     <div
-                      className={`wcu-badge ${sectionInView ? "is-visible" : ""} flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br ${item.ring} flex items-center justify-center shadow-lg transition-transform duration-300 ${
-                        isHovered ? "scale-110 shadow-xl ring-4 ring-cyan-500/20" : "wcu-float-anim"
-                      }`}
+                      className={`wcu-badge ${sectionInView ? "is-visible" : ""} flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br ${item.ring} flex items-center justify-center shadow-lg transition-transform duration-300 ${isHovered ? "scale-110 shadow-xl ring-4 ring-cyan-500/20" : "wcu-float-anim"
+                        }`}
                       style={{ animationDelay: `${idx * 0.12}s`, animationFillMode: "forwards" }}
                     >
                       <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" strokeWidth={2} />
                     </div>
 
                     <div
-                      className={`hidden sm:block h-px transition-all duration-300 ${
-                        isHovered
+                      className={`hidden sm:block h-px transition-all duration-300 ${isHovered
                           ? "bg-cyan-500 dark:bg-cyan-400 w-[60px]"
                           : "bg-zinc-300 dark:bg-zinc-700 w-[48px]"
-                      } wcu-line ${
-                        sectionInView ? "is-visible" : ""
-                      }`}
+                        } wcu-line ${sectionInView ? "is-visible" : ""
+                        }`}
                       style={{ width: isHovered ? "60px" : "48px", animationDelay: `${idx * 0.12 + 0.15}s` }}
                     />
 
                     <div
-                      className={`wcu-fade transition-all duration-300 ${
-                        sectionInView ? "is-visible" : ""
-                      } ${isHovered ? "translate-x-1" : ""}`}
+                      className={`wcu-fade transition-all duration-300 ${sectionInView ? "is-visible" : ""
+                        } ${isHovered ? "translate-x-1" : ""}`}
                       style={{ animationDelay: `${idx * 0.12 + 0.2}s` }}
                     >
                       <h4
-                        className={`text-base sm:text-lg font-bold transition-colors duration-300 ${
-                          isHovered
+                        className={`text-base sm:text-lg font-bold transition-colors duration-300 ${isHovered
                             ? "text-cyan-600 dark:text-cyan-400"
                             : "text-zinc-900 dark:text-white"
-                        }`}
+                          }`}
                       >
                         {item.title}
                       </h4>
@@ -851,11 +844,10 @@ export default function Home() {
                   <button
                     key={cat}
                     onClick={() => setPortfolioFilter(cat)}
-                    className={`px-4.5 py-2 rounded-lg text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer ${
-                      portfolioFilter === cat
+                    className={`px-4.5 py-2 rounded-lg text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer ${portfolioFilter === cat
                         ? "bg-cyan-600 text-white shadow-lg shadow-cyan-500/15 dark:bg-cyan-500"
                         : "bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
-                    }`}
+                      }`}
                   >
                     {cat}
                   </button>
@@ -891,7 +883,7 @@ export default function Home() {
                         </div>
                         <h3 className="text-zinc-900 dark:text-white text-lg sm:text-2xl font-bold mb-3 sm:mb-4">{p.title}</h3>
                         <p className="text-zinc-650 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 line-clamp-4">{p.problem}</p>
-                        
+
                         <div className="flex flex-wrap gap-1.5 mb-2">
                           {p.technology.map((tech) => (
                             <span key={tech} className="text-[9px] sm:text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-zinc-600 dark:text-zinc-400">
@@ -968,9 +960,8 @@ export default function Home() {
                   >
                     <span className="text-zinc-905 dark:text-white font-bold text-sm sm:text-base">{faq.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 ${
-                        isOpen ? "transform rotate-180 text-cyan-600 dark:text-cyan-400" : ""
-                      }`}
+                      className={`w-5 h-5 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 ${isOpen ? "transform rotate-180 text-cyan-600 dark:text-cyan-400" : ""
+                        }`}
                     />
                   </button>
                   <AnimatePresence initial={false}>
@@ -1000,14 +991,14 @@ export default function Home() {
           <div className="glow-card rounded-3xl p-10 md:p-16 text-center relative overflow-hidden bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-950">
             <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none" />
-            
+
             <h2 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white mb-4">
               Ready to Build Something Amazing?
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
               Let&apos;s grow your business together. Enter your email below to get started or receive a custom questionnaire.
             </p>
-            
+
             {newsletterSuccess ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}

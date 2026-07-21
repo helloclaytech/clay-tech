@@ -1,5 +1,3 @@
-"use client";
-
 import { Renderer, Program, Mesh, Color, Triangle, RenderTarget } from 'ogl';
 import React, { useEffect, useRef } from 'react';
 
@@ -173,7 +171,7 @@ void main() {
 }
 `;
 
-const buildPalette = (colors: string[]): [number, number, number][] => {
+const buildPalette = (colors: string[]) => {
   const filled = colors && colors.length ? colors : ['#ffffff'];
   const padded: [number, number, number][] = [];
   for (let i = 0; i < MAX_COLORS; i++) {
@@ -229,8 +227,7 @@ export default function Strands({
   className = '',
   style
 }: StrandsProps) {
-  const propsRef = useRef<any>({});
-  propsRef.current = {
+  const propsRef = useRef<Required<Omit<StrandsProps, 'style' | 'className'>>>({
     colors,
     count,
     speed,
@@ -249,7 +246,30 @@ export default function Strands({
     refraction,
     dispersion,
     glassSize
-  };
+  });
+
+  useEffect(() => {
+    propsRef.current = {
+      colors,
+      count,
+      speed,
+      amplitude,
+      waviness,
+      thickness,
+      glow,
+      taper,
+      spread,
+      hueShift,
+      intensity,
+      saturation,
+      opacity,
+      scale,
+      glass,
+      refraction,
+      dispersion,
+      glassSize
+    };
+  });
 
   const ctnDom = useRef<HTMLDivElement>(null);
 

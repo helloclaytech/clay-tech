@@ -8,19 +8,23 @@ const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, COPY_HEADROOM: 2 };
 const toCssLength = value => (typeof value === 'number' ? `${value}px` : (value ?? undefined));
 
 const useResizeObserver = (callback, elements, dependencies) => {
-  const elementsKeys = elements.map(el => el.current).filter(Boolean);
+  const el0 = elements[0]?.current;
+  const el1 = elements[1]?.current;
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const targets = [el0, el1].filter(Boolean);
+    if (targets.length === 0) return;
+
     if (!window.ResizeObserver) {
       const handleResize = () => callback();
       window.addEventListener('resize', handleResize);
       callback();
       return () => window.removeEventListener('resize', handleResize);
     }
-    const observers = elements.map(ref => {
-      if (!ref.current) return null;
+    const observers = targets.map(el => {
       const observer = new ResizeObserver(callback);
-      observer.observe(ref.current);
+      observer.observe(el);
       return observer;
     });
     callback();
@@ -28,7 +32,7 @@ const useResizeObserver = (callback, elements, dependencies) => {
       observers.forEach(observer => observer?.disconnect());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [callback, ...elementsKeys, ...dependencies]);
+  }, [callback, el0, el1, ...dependencies]);
 };
 
 const useImageLoader = (seqRef, onLoad, dependencies) => {
