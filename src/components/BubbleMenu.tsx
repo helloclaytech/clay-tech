@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Sparkles, Send, Compass } from "lucide-react";
 
 import "./BubbleMenu.css";
 
@@ -18,41 +20,11 @@ export interface MenuItem {
 }
 
 const DEFAULT_ITEMS: MenuItem[] = [
-  {
-    label: "home",
-    href: "/",
-    ariaLabel: "Home",
-    rotation: -8,
-    hoverStyles: { bgColor: "#3b82f6", textColor: "#ffffff" }
-  },
-  {
-    label: "about",
-    href: "/about",
-    ariaLabel: "About",
-    rotation: 8,
-    hoverStyles: { bgColor: "#10b981", textColor: "#ffffff" }
-  },
-  {
-    label: "services",
-    href: "/services",
-    ariaLabel: "Services",
-    rotation: 8,
-    hoverStyles: { bgColor: "#f59e0b", textColor: "#ffffff" }
-  },
-  {
-    label: "pricing",
-    href: "/pricing",
-    ariaLabel: "Pricing",
-    rotation: 8,
-    hoverStyles: { bgColor: "#ef4444", textColor: "#ffffff" }
-  },
-  {
-    label: "contact",
-    href: "/contact",
-    ariaLabel: "Contact",
-    rotation: 8,
-    hoverStyles: { bgColor: "#ec4899", textColor: "#ffffff" }
-  }
+  { label: "home", href: "/", ariaLabel: "Home" },
+  { label: "about", href: "/about", ariaLabel: "About" },
+  { label: "services", href: "/services", ariaLabel: "Services" },
+  { label: "pricing", href: "/pricing", ariaLabel: "Pricing" },
+  { label: "contact", href: "/contact", ariaLabel: "Contact" }
 ];
 
 export interface BubbleMenuProps {
@@ -75,24 +47,27 @@ export default function BubbleMenu({
   onMenuClick,
   className,
   style,
-  menuAriaLabel = "Toggle menu",
-  menuBg = "#fff",
-  menuContentColor = "#111",
-  useFixedPosition = false,
+  menuAriaLabel = "Toggle navigation",
+  useFixedPosition = true,
   items,
-  animationEase = "back.out(1.5)",
-  animationDuration = 0.5,
-  staggerDelay = 0.12
+  animationEase = "power3.out",
+  animationDuration = 0.4,
+  staggerDelay = 0.06
 }: BubbleMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showOverlay, setShowOverlay] = useState(false);
+  const pathname = usePathname();
 
   const overlayRef = useRef<HTMLDivElement>(null);
-  const bubblesRef = useRef<(HTMLAnchorElement | null)[]>([]);
-  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const itemsRef = useRef<(HTMLLIElement | null)[]>([]);
+  const footerRef = useRef<HTMLDivElement>(null);
 
   const menuItems = items?.length ? items : DEFAULT_ITEMS;
-  const containerClassName = ["bubble-menu", useFixedPosition ? "fixed" : "absolute", className]
+  const containerClassName = [
+    "bubble-menu-header",
+    useFixedPosition ? "fixed" : "absolute",
+    className
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -105,80 +80,73 @@ export default function BubbleMenu({
 
   useEffect(() => {
     const overlay = overlayRef.current;
-    const bubbles = bubblesRef.current.filter((b): b is HTMLAnchorElement => !!b);
-    const labels = labelRefs.current.filter((l): l is HTMLSpanElement => !!l);
+    const itemsEls = itemsRef.current.filter((el): el is HTMLLIElement => !!el);
+    const footerEl = footerRef.current;
 
-    if (!overlay || !bubbles.length) return;
+    if (!overlay) return;
 
     if (isMenuOpen) {
-      gsap.set(overlay, { display: "flex" });
-      gsap.killTweensOf([...bubbles, ...labels]);
-      gsap.set(bubbles, { scale: 0, transformOrigin: "50% 50%" });
-      gsap.set(labels, { y: 24, autoAlpha: 0 });
+      document.body.style.overflow = "hidden";
+      gsap.killTweensOf([overlay, ...itemsEls, footerEl]);
 
-      bubbles.forEach((bubble, i) => {
-        const delay = i * staggerDelay + gsap.utils.random(-0.05, 0.05);
-        const tl = gsap.timeline({ delay });
+      gsap.set(overlay, { display: "flex", opacity: 0, scale: 0.98 });
+      gsap.set(itemsEls, { y: 24, opacity: 0 });
+      if (footerEl) gsap.set(footerEl, { y: 20, opacity: 0 });
 
-        tl.to(bubble, {
-          scale: 1,
-          duration: animationDuration,
-          ease: animationEase
+      gsap.to(overlay, {
+        opacity: 1,
+        scale: 1,
+        duration: animationDuration,
+        ease: animationEase
+      });
+
+      gsap.to(itemsEls, {
+        y: 0,
+        opacity: 1,
+        duration: 0.4,
+        stagger: staggerDelay,
+        ease: "power3.out",
+        delay: 0.08
+      });
+
+      if (footerEl) {
+        gsap.to(footerEl, {
+          y: 0,
+          opacity: 1,
+          duration: 0.35,
+          ease: "power3.out",
+          delay: 0.22
         });
-        if (labels[i]) {
-          tl.to(
-            labels[i],
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: animationDuration,
-              ease: "power3.out"
-            },
-            `-=${animationDuration * 0.9}`
-          );
-        }
-      });
+      }
     } else if (showOverlay) {
-      gsap.killTweensOf([...bubbles, ...labels]);
-      gsap.to(labels, {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.2,
-        ease: "power3.in"
+      document.body.style.overflow = "";
+      gsap.killTweensOf([overlay, ...itemsEls, footerEl]);
+
+      gsap.to([...itemsEls, footerEl].filter(Boolean), {
+        y: -12,
+        opacity: 0,
+        duration: 0.18,
+        ease: "power2.in"
       });
-      gsap.to(bubbles, {
-        scale: 0,
-        duration: 0.2,
-        ease: "power3.in",
+
+      gsap.to(overlay, {
+        opacity: 0,
+        scale: 0.98,
+        duration: 0.22,
+        ease: "power2.in",
         onComplete: () => {
           gsap.set(overlay, { display: "none" });
           setShowOverlay(false);
         }
       });
     }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isMenuOpen, showOverlay, animationEase, animationDuration, staggerDelay]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (isMenuOpen) {
-        const bubbles = bubblesRef.current.filter((b): b is HTMLAnchorElement => !!b);
-        const isDesktop = window.innerWidth >= 900;
-
-        bubbles.forEach((bubble, i) => {
-          const item = menuItems[i];
-          if (bubble && item) {
-            const rotation = isDesktop ? (item.rotation ?? 0) : 0;
-            gsap.set(bubble, { rotation });
-          }
-        });
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isMenuOpen, menuItems]);
-
-  // Reset menu state when user navigates (clicks a link)
+  // Close menu when user navigates
   const handleLinkClick = () => {
     setIsMenuOpen(false);
     onMenuClick?.(false);
@@ -186,66 +154,124 @@ export default function BubbleMenu({
 
   return (
     <>
-      <nav className={containerClassName} style={style} aria-label="Main navigation">
-        <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
-          <span className="logo-content">
-            {typeof logo === "string" ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
-          </span>
-        </div>
+      {/* Persistent Mobile Header Bar (z-index: 101 above overlay) */}
+      <header className={containerClassName} style={style}>
+        <div className="menu-header-inner">
+          <div className="logo-bubble-wrap" onClick={handleLinkClick}>
+            {typeof logo === "string" ? (
+              <img src={logo} alt="Logo" className="bubble-logo" />
+            ) : (
+              logo
+            )}
+          </div>
 
-        <button
-          type="button"
-          className={`bubble toggle-bubble menu-btn ${isMenuOpen ? "open" : ""}`}
-          onClick={handleToggle}
-          aria-label={menuAriaLabel}
-          aria-pressed={isMenuOpen}
-          style={{ background: menuBg }}
-        >
-          <span className="menu-line" style={{ background: menuContentColor }} />
-          <span className="menu-line short" style={{ background: menuContentColor }} />
-        </button>
-      </nav>
+          <button
+            type="button"
+            className={`toggle-bubble-btn ${isMenuOpen ? "open" : ""}`}
+            onClick={handleToggle}
+            aria-label={menuAriaLabel}
+            aria-expanded={isMenuOpen}
+          >
+            <svg
+              className="hamburger-svg"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="4" y1="6" x2="20" y2="6" className="nav-line line-top" />
+              <line x1="4" y1="12" x2="20" y2="12" className="nav-line line-mid" />
+              <line x1="4" y1="18" x2="20" y2="18" className="nav-line line-bot" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      {/* Full-Screen Menu Overlay (z-index: 100) */}
       {showOverlay && (
         <div
           ref={overlayRef}
-          className={`bubble-menu-items ${useFixedPosition ? "fixed" : "absolute"} ${isMenuOpen ? "open" : ""}`}
+          className={`mobile-nav-overlay ${useFixedPosition ? "fixed" : "absolute"} ${
+            isMenuOpen ? "open" : ""
+          }`}
           aria-hidden={!isMenuOpen}
         >
-          <ul className="pill-list" role="menu" aria-label="Menu links">
-            {menuItems.map((item, idx) => (
-              <li key={idx} role="none" className="pill-col">
+          {/* Ambient Glow Orbs */}
+          <div className="nav-ambient-orb orb-1" />
+          <div className="nav-ambient-orb orb-2" />
+
+          {/* Menu Content Container */}
+          <div className="overlay-body">
+            <div className="nav-menu-container">
+              <ul className="nav-links-list" role="menu">
+                {menuItems.map((item, idx) => {
+                  const isActive = pathname === item.href;
+
+                  return (
+                    <li
+                      key={idx}
+                      role="none"
+                      className="nav-link-item"
+                      ref={(el) => {
+                        if (el) itemsRef.current[idx] = el;
+                      }}
+                    >
+                      <Link
+                        role="menuitem"
+                        href={item.href}
+                        className={`nav-link ${isActive ? "active" : ""}`}
+                        onClick={handleLinkClick}
+                      >
+                        <div className="nav-link-content">
+                          <span className="nav-link-text">{item.label}</span>
+                        </div>
+
+                        <div className="nav-link-actions">
+                          {isActive && <span className="active-dot" />}
+                          <ArrowRight className="nav-link-arrow" />
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Footer / CTA section inside overlay */}
+            <div className="overlay-footer" ref={footerRef}>
+              <div className="cta-card">
+                <div className="cta-text-group">
+                  <div className="cta-badge">
+                    <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Have a project?</span>
+                  </div>
+                  <h4 className="cta-heading">Let&apos;s build something great</h4>
+                </div>
                 <Link
-                  role="menuitem"
-                  href={item.href}
-                  aria-label={item.ariaLabel || item.label}
-                  className="pill-link"
+                  href="/contact"
+                  className="cta-button"
                   onClick={handleLinkClick}
-                  style={{
-                    // @ts-expect-error Custom CSS variables are not explicitly typed
-                    "--item-rot": `${item.rotation ?? 0}deg`,
-                    "--pill-bg": menuBg,
-                    "--pill-color": menuContentColor,
-                    "--hover-bg": item.hoverStyles?.bgColor || "#f3f4f6",
-                    "--hover-color": item.hoverStyles?.textColor || menuContentColor
-                  }}
-                  ref={(el) => {
-                    if (el) bubblesRef.current[idx] = el as unknown as HTMLAnchorElement;
-                  }}
                 >
-                  <span
-                    className="pill-label"
-                    ref={(el) => {
-                      if (el) labelRefs.current[idx] = el;
-                    }}
-                  >
-                    {item.label}
-                  </span>
+                  <span>Let&apos;s Talk</span>
+                  <Send className="w-3.5 h-3.5" />
                 </Link>
-              </li>
-            ))}
-          </ul>
+              </div>
+
+              <div className="footer-meta">
+                <span className="meta-text">© {new Date().getFullYear()} ClayTech</span>
+                <Link href="/admin" className="meta-admin-link" onClick={handleLinkClick}>
+                  Admin Area
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </>
   );
 }
+

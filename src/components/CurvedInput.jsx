@@ -482,7 +482,11 @@ const CurvedInput = ({
     <form
       ref={rootRef}
       className={`curved-input ${focused ? 'curved-input--focused' : ''} ${className}`.trim()}
-      style={{ width: typeof width === 'number' ? `${width}px` : width, ...style }}
+      style={{
+        width: '100%',
+        maxWidth: typeof width === 'number' ? `${width}px` : width,
+        ...style
+      }}
       onSubmit={handleSubmit}
       noValidate
     >

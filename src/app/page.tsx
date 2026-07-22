@@ -349,22 +349,37 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-4 justify-start"
               >
-                <Link
-                  href="/services"
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 py-4 rounded-xl text-base font-bold bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white shadow-lg shadow-cyan-650/10 dark:shadow-cyan-500/20 hover:scale-[1.02] transition-all duration-300"
+                <motion.div
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="w-full sm:w-auto"
                 >
-                  <span>Explore Our Services</span>
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-                <Link
-                  href="#featured-projects"
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 py-4 rounded-xl text-base font-bold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all duration-300 shadow-sm"
+                  <Link
+                    href="/services"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-8 py-4 rounded-xl text-base font-bold bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 dark:from-cyan-500 dark:to-cyan-400 text-white shadow-lg shadow-cyan-600/20 dark:shadow-cyan-500/30 hover:shadow-cyan-500/40 transition-all duration-300 relative overflow-hidden"
+                  >
+                    <span>Explore Our Services</span>
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                  </Link>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="w-full sm:w-auto"
                 >
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-zinc-100 dark:bg-zinc-850 mr-2 text-[10px] text-zinc-500 dark:text-zinc-400 font-normal">
-                    ▶
-                  </span>
-                  <span>View Our Work</span>
-                </Link>
+                  <Link
+                    href="#featured-projects"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-8 py-4 rounded-xl text-base font-bold bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-cyan-500/40 dark:hover:border-cyan-400/40 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-all duration-300 shadow-sm hover:shadow-md"
+                  >
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-[10px] group-hover:scale-110 transition-transform">
+                      ▶
+                    </span>
+                    <span>View Our Work</span>
+                  </Link>
+                </motion.div>
               </motion.div>
             </div>
 
@@ -897,51 +912,87 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 border-t border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-5xl font-bold mb-4 text-zinc-900 dark:text-white">Frequently Asked Questions</h2>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
-              Got questions? We have answers. If you need anything else, feel free to contact us.
+      <section className="py-20 border-t border-zinc-200 dark:border-zinc-900 bg-zinc-50/40 dark:bg-zinc-950/40 relative overflow-hidden">
+        {/* Ambient Background Glow */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gradient-to-r from-cyan-500/5 to-purple-500/5 blur-[100px] pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-500/10 dark:bg-cyan-500/15 border border-cyan-500/20 text-xs font-extrabold text-cyan-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>GOT QUESTIONS?</span>
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 text-zinc-900 dark:text-white">
+              Frequently Asked <span className="bg-gradient-to-r from-cyan-500 to-violet-600 bg-clip-text text-transparent">Questions</span>
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg">
+              Everything you need to know about working with Clay Tech. Have another question? Reach out anytime!
             </p>
           </div>
 
           <div className="space-y-4">
-            {mockFAQs.map((faq) => {
+            {mockFAQs.map((faq, idx) => {
               const isOpen = activeFaq === faq.id;
+              const indexNum = String(idx + 1).padStart(2, "0");
+
               return (
-                <div
+                <motion.div
                   key={faq.id}
-                  className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 overflow-hidden transition-colors"
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                    isOpen
+                      ? "bg-white dark:bg-zinc-900/90 border-cyan-500/40 dark:border-cyan-400/40 shadow-xl shadow-cyan-500/5"
+                      : "bg-white/70 dark:bg-zinc-900/50 border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 shadow-sm"
+                  }`}
                 >
                   <button
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none cursor-pointer"
+                    className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none cursor-pointer group"
                   >
-                    <span className="text-zinc-905 dark:text-white font-bold text-sm sm:text-base">{faq.question}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 ${isOpen ? "transform rotate-180 text-cyan-600 dark:text-cyan-400" : ""
-                        }`}
-                    />
+                    <div className="flex items-center space-x-4 pr-4">
+                      <span className={`font-mono text-xs font-bold transition-colors ${
+                        isOpen ? "text-cyan-600 dark:text-cyan-400" : "text-zinc-400 dark:text-zinc-600"
+                      }`}>
+                        {indexNum}
+                      </span>
+                      <span className={`font-bold text-base sm:text-lg transition-colors ${
+                        isOpen ? "text-cyan-600 dark:text-cyan-400" : "text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
+                      }`}>
+                        {faq.question}
+                      </span>
+                    </div>
+
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                      isOpen
+                        ? "bg-cyan-500 text-white rotate-180 shadow-md shadow-cyan-500/30"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 group-hover:bg-cyan-500/10 group-hover:text-cyan-500"
+                    }`}>
+                      <ChevronDown className="w-4 h-4" />
+                    </div>
                   </button>
+
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
                       >
-                        <div className="px-6 pb-6 text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed border-t border-zinc-200 dark:border-zinc-800/40 pt-4">
+                        <div className="px-6 pb-6 pt-2 text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed border-t border-zinc-100 dark:border-zinc-800/60 mt-1">
                           {faq.answer}
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
+
         </div>
       </section>
 
